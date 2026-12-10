@@ -7,6 +7,8 @@
 /output/
 /build/
 *.log
+# Spike evidence logs ARE kept in git:
+!spikes/**/*.log
 *.out
 *.pid
 
