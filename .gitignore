@@ -12,14 +12,25 @@
 *.out
 *.pid
 
-# Spike binaries (no extension) - committed READMEs/logs only, not built binaries
+# Spike binaries (no extension) - committed READMEs/logs only, not built binaries.
+# NOTE: list binaries EXPLICITLY; prefix patterns like s3_* would also match
+# sources (s3_*.c) - that mistake swallowed S3 sources once already.
 spikes/*/s2_rm
 spikes/*/s2_client
-spikes/*/s3_*
-spikes/*/s4_*
 spikes/*/hello
 spikes/*/stub-i2c
 spikes/*/s1_client-i2c
+spikes/*/s3_hung
+spikes/*/s3_client
+spikes/*/s3_hungrm
+spikes/*/s3_proxy
+spikes/*/s3_rmclient
+spikes/*/s3_hung2
+spikes/*/s3_rmtmo
+spikes/*/s3_cancel
+spikes/*/s3_t1
+spikes/*/s4_supervisor
+spikes/*/s4_child
 spikes/**/a.out
 
 # Python caches

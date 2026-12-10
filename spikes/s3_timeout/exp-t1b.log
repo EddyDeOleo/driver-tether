@@ -1,0 +1,18 @@
+T1OUT
+fwd3=0 rc=260 errno=25(Inappropriate I/O control operation) elapsed_ns=280559372
+fwd3=1 rc=260 errno=25(Inappropriate I/O control operation) elapsed_ns=260230709
+fwd3=2 rc=260 errno=25(Inappropriate I/O control operation) elapsed_ns=258783166
+T1DONE
+PXLOG
+proxy: rawcoid=5
+READY pid=11673627 path=/dev/spike/s3proxy backend=/dev/spike/s3hung befd=3 id=0
+proxy: FWD3 raw MsgSend rc=-1 errno=260(Connection timed out)
+proxy: FWD3 raw MsgSend rc=-1 errno=260(Connection timed out)
+proxy: FWD3 raw MsgSend rc=-1 errno=260(Connection timed out)
+STATES
+10674199   1 tmp/s3_hung2                  10r NANOSLEEP                                  
+10694680   1 tmp/s3_client                 10r REPLY          10674199                    
+11644954   1 tmp/s3_hung                   10r RECEIVE        1                           
+11661314   1 tmp/s3_hungrm                 10r RECEIVE        1                           
+11673627   1 tmp/s3_proxy                  10r RECEIVE        1                           
+T1CLEANED

@@ -1,0 +1,5 @@
+READY pid=11644954 chid=1 info=/tmp/s3hung.info
+READY pid=11661314 path=/dev/spike/s3hung id=0
+proxy: rawcoid=5
+READY pid=11673627 path=/dev/spike/s3proxy backend=/dev/spike/s3hung befd=3 id=0
+T1LAUNCHED
