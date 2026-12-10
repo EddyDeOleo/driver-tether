@@ -1,0 +1,17 @@
+READY pid=13340694 path=/dev/spike/s5pool id=0 lo=2 hi=3 max=4
+=== baseline PING (idle pool) ===
+s5 dcmd=0x5e9 rc=0 elapsed_ns=695099
+=== launch 6 background HANGs ===
+=== PING while pool saturated (expect ~8s if max=4 exhausts) ===
+s5 dcmd=0x5e9 rc=0 elapsed_ns=50083844063
+=== wait for HANGs, show waves ===
+s5 dcmd=0x5e8 rc=0 elapsed_ns=10017614385
+s5 dcmd=0x5e8 rc=0 elapsed_ns=10019359015
+s5 dcmd=0x5e8 rc=0 elapsed_ns=20033462894
+s5 dcmd=0x5e8 rc=0 elapsed_ns=30049275994
+s5 dcmd=0x5e8 rc=0 elapsed_ns=40056027915
+s5 dcmd=0x5e8 rc=0 elapsed_ns=50085677860
+=== server HANG start/done count:
+6
+6
+DONE-S5
