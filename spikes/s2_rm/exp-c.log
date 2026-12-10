@@ -1,0 +1,36 @@
+/tmp/isend
+/tmp/isendrecv
+/tmp/s1_client-i2c
+/tmp/stub-i2c
+=== C1: stub private /dev/i2c9, proxy fresh on /dev/i2c0 ===
+/dev/i2c9
+READY pid=7163927 path=/dev/i2c0 label=PROXY flags=0x0 id=0
+--- public name reaches proxy:
+CLIENT pid=7184408 path=/dev/i2c0 served-by pid=7163927 label=PROXY
+--- backend still reachable directly:
+data: deh adh
+Data recvd: deh adh a2h a3h
+ISENDRECV_EXIT:0
+--- real I2C client on PUBLIC name (proxy speaks no I2C):
+data: 1h
+ISEND_EXIT:255
+=== C2: stub FIRST on /dev/i2c0, proxy BEFORE shadows it ===
+--- baseline: isend on stub-owned /dev/i2c0:
+data: 1h
+ISEND_EXIT:0
+READY pid=7262231 path=/dev/i2c0 label=PROXY flags=0x1 id=0
+--- after proxy: s2_client:
+CLIENT pid=7282712 path=/dev/i2c0 served-by pid=7262231 label=PROXY
+--- after proxy: isend:
+data: 1h
+ISEND_EXIT:255
+--- kill proxy: stub serves again?
+data: 1h
+ISEND_EXIT:0
+=== C3: stub FIRST on /dev/i2c0, proxy NONE second ===
+READY pid=7327767 path=/dev/i2c0 label=PROXY flags=0x0 id=0
+CLIENT pid=7348248 path=/dev/i2c0 served-by pid=7327767 label=PROXY
+data: 1h
+ISEND_EXIT:255
+ls: /dev/i2c*: No such file or directory
+DONE-C

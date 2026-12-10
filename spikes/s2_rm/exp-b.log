@@ -1,0 +1,31 @@
+=== B1: A(none) first, B(before) second ===
+READY pid=6488086 path=/dev/spike/test label=AAA flags=0x0 id=0
+READY pid=6500375 path=/dev/spike/test label=BBB flags=0x1 id=0
+CLIENT pid=6529048 path=/dev/spike/test served-by pid=6500375 label=BBB
+CLIENT pid=6537240 path=/dev/spike/test served-by pid=6500375 label=BBB
+=== B2: A(before) first, B(none) second ===
+READY pid=6578198 path=/dev/spike/test label=AAA flags=0x1 id=0
+READY pid=6590487 path=/dev/spike/test label=BBB flags=0x0 id=0
+CLIENT pid=6619160 path=/dev/spike/test served-by pid=6578198 label=AAA
+CLIENT pid=6627352 path=/dev/spike/test served-by pid=6578198 label=AAA
+=== B3: A(none) first, B(after) second ===
+READY pid=6668310 path=/dev/spike/test label=AAA flags=0x0 id=0
+READY pid=6680599 path=/dev/spike/test label=BBB flags=0x2 id=0
+CLIENT pid=6709272 path=/dev/spike/test served-by pid=6668310 label=AAA
+CLIENT pid=6717464 path=/dev/spike/test served-by pid=6668310 label=AAA
+=== B4: A(after) first, B(none) second ===
+READY pid=6758422 path=/dev/spike/test label=AAA flags=0x2 id=0
+READY pid=6770711 path=/dev/spike/test label=BBB flags=0x0 id=0
+CLIENT pid=6799384 path=/dev/spike/test served-by pid=6770711 label=BBB
+CLIENT pid=6807576 path=/dev/spike/test served-by pid=6770711 label=BBB
+=== B5: A(before) first, B(before) second ===
+READY pid=6848534 path=/dev/spike/test label=AAA flags=0x1 id=0
+READY pid=6860823 path=/dev/spike/test label=BBB flags=0x1 id=0
+CLIENT pid=6889496 path=/dev/spike/test served-by pid=6848534 label=AAA
+CLIENT pid=6897688 path=/dev/spike/test served-by pid=6848534 label=AAA
+=== B6: A(after) first, B(after) second ===
+READY pid=6938646 path=/dev/spike/test label=AAA flags=0x2 id=0
+READY pid=6950935 path=/dev/spike/test label=BBB flags=0x2 id=0
+CLIENT pid=6979608 path=/dev/spike/test served-by pid=6950935 label=BBB
+CLIENT pid=6987800 path=/dev/spike/test served-by pid=6950935 label=BBB
+DONE-B

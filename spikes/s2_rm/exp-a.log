@@ -1,0 +1,16 @@
+=== A1: A alone (none) ===
+READY pid=6184982 path=/dev/spike/test label=AAA flags=0x0 id=0
+CLIENT pid=6205463 path=/dev/spike/test served-by pid=6184982 label=AAA
+=== A2: B same path (none) ===
+READY pid=6213655 path=/dev/spike/test label=BBB flags=0x0 id=0
+CLIENT pid=6234136 path=/dev/spike/test served-by pid=6213655 label=BBB
+CLIENT pid=6242328 path=/dev/spike/test served-by pid=6213655 label=BBB
+CLIENT pid=6250520 path=/dev/spike/test served-by pid=6213655 label=BBB
+=== A3: slay A only, who serves? ===
+CLIENT pid=6279190 path=/dev/spike/test served-by pid=6213655 label=BBB
+=== A4: fresh, B first then A ===
+READY pid=6307862 path=/dev/spike/test label=BBB flags=0x0 id=0
+READY pid=6320151 path=/dev/spike/test label=AAA flags=0x0 id=0
+CLIENT pid=6348824 path=/dev/spike/test served-by pid=6320151 label=AAA
+CLIENT pid=6357016 path=/dev/spike/test served-by pid=6320151 label=AAA
+DONE-A
