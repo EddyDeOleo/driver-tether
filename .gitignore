@@ -31,6 +31,8 @@ spikes/*/s3_cancel
 spikes/*/s3_t1
 spikes/*/s4_supervisor
 spikes/*/s4_child
+spikes/*/s5_pool
+spikes/*/s5_client
 spikes/**/a.out
 
 # Python caches
