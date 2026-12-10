@@ -1,0 +1,132 @@
+=== procs before:
+116
+=== phase kill ===
+supervisor pid=12226582 uid=0 euid=0
+spawned pid=12230679
+CHILD ready pid=12230679
+SIGKILL->reaped: join_latency_ns=15110716 waiter_latency_ns=11798944
+child status=0x9 SIGNALED(9)
+PHASE_KILL_OK
+=== phase stop ===
+supervisor pid=12238870 uid=0 euid=0
+spawned pid=12242967
+CHILD ready pid=12242967
+SIGSTOP sent; sleeping 2s while stopped...
+WNOHANG while stopped: returned=0 (expect 0)
+child alive-but-stopped confirmed (reaper silent, WNOHANG=0)
+SIGKILL-on-stopped->reaped: join_latency_ns=3994817
+child status=0x9 SIGNALED(9)
+PHASE_STOP_OK
+=== phase respawn x100 ===
+supervisor pid=12251158 uid=0 euid=0
+cycle=0 pid=12255255 ns=52029860
+cycle=1 pid=12259351 ns=45294208
+cycle=2 pid=12263447 ns=42661028
+cycle=3 pid=12267543 ns=43091053
+cycle=4 pid=12271639 ns=61582364
+cycle=5 pid=12275735 ns=49768692
+cycle=6 pid=12279831 ns=33970965
+cycle=7 pid=12283927 ns=39940632
+cycle=8 pid=12288023 ns=59720152
+cycle=9 pid=12292119 ns=48181278
+cycle=10 pid=12296215 ns=35993234
+cycle=11 pid=12300311 ns=38297526
+cycle=12 pid=12304407 ns=44430388
+cycle=13 pid=12308503 ns=52962007
+cycle=14 pid=12312599 ns=45127099
+cycle=15 pid=12316695 ns=45073410
+cycle=16 pid=12320791 ns=43683065
+cycle=17 pid=12324887 ns=33126728
+cycle=18 pid=12328983 ns=39998066
+cycle=19 pid=12333079 ns=36073042
+cycle=20 pid=12337175 ns=41410413
+cycle=21 pid=12341271 ns=54052880
+cycle=22 pid=12345367 ns=40351210
+cycle=23 pid=12349463 ns=40787195
+cycle=24 pid=12353559 ns=50237196
+cycle=25 pid=12357655 ns=62963454
+cycle=26 pid=12361751 ns=33692186
+cycle=27 pid=12365847 ns=44649271
+cycle=28 pid=12369943 ns=31347937
+cycle=29 pid=12374039 ns=41640062
+cycle=30 pid=12378135 ns=48074233
+cycle=31 pid=12382231 ns=33436886
+cycle=32 pid=12386327 ns=49080935
+cycle=33 pid=12390423 ns=48074661
+cycle=34 pid=12394519 ns=39831426
+cycle=35 pid=12398615 ns=56246049
+cycle=36 pid=12402711 ns=43262497
+cycle=37 pid=12406807 ns=65397811
+cycle=38 pid=12410903 ns=49181264
+cycle=39 pid=12414999 ns=32829586
+cycle=40 pid=12419095 ns=28350729
+cycle=41 pid=12423191 ns=32384414
+cycle=42 pid=12427287 ns=28144661
+cycle=43 pid=12431383 ns=32464006
+cycle=44 pid=12435479 ns=29522850
+cycle=45 pid=12439575 ns=31840926
+cycle=46 pid=12443671 ns=31585693
+cycle=47 pid=12447767 ns=35667957
+cycle=48 pid=12451863 ns=43042449
+cycle=49 pid=12455959 ns=33713112
+cycle=50 pid=12460055 ns=35091674
+cycle=51 pid=12464151 ns=32482821
+cycle=52 pid=12468247 ns=32812462
+cycle=53 pid=12472343 ns=32417081
+cycle=54 pid=12476439 ns=28229566
+cycle=55 pid=12480535 ns=34658643
+cycle=56 pid=12484631 ns=33306005
+cycle=57 pid=12488727 ns=35766652
+cycle=58 pid=12492823 ns=38020326
+cycle=59 pid=12496919 ns=32123935
+cycle=60 pid=12501015 ns=33339731
+cycle=61 pid=12505111 ns=30579341
+cycle=62 pid=12509207 ns=33694282
+cycle=63 pid=12513303 ns=33274410
+cycle=64 pid=12517399 ns=27313344
+cycle=65 pid=12521495 ns=33411866
+cycle=66 pid=12525591 ns=32630772
+cycle=67 pid=12529687 ns=31703984
+cycle=68 pid=12533783 ns=30130830
+cycle=69 pid=12537879 ns=35756530
+cycle=70 pid=12541975 ns=32688333
+cycle=71 pid=12546071 ns=35113068
+cycle=72 pid=12550167 ns=34390012
+cycle=73 pid=12554263 ns=31473911
+cycle=74 pid=12558359 ns=30715691
+cycle=75 pid=12562455 ns=33570927
+cycle=76 pid=12566551 ns=37581533
+cycle=77 pid=12570647 ns=29941913
+cycle=78 pid=12574743 ns=47563256
+cycle=79 pid=12578839 ns=28809226
+cycle=80 pid=12582935 ns=29840762
+cycle=81 pid=12587031 ns=32232736
+cycle=82 pid=12591127 ns=38001468
+cycle=83 pid=12595223 ns=37091622
+cycle=84 pid=12599319 ns=30244924
+cycle=85 pid=12603415 ns=32930904
+cycle=86 pid=12607511 ns=35518459
+cycle=87 pid=12611607 ns=32131058
+cycle=88 pid=12615703 ns=33199792
+cycle=89 pid=12619799 ns=33126673
+cycle=90 pid=12623895 ns=40040138
+cycle=91 pid=12627991 ns=38654714
+cycle=92 pid=12632087 ns=35367119
+cycle=93 pid=12636183 ns=29765877
+cycle=94 pid=12640279 ns=26058779
+cycle=95 pid=12644375 ns=29643603
+cycle=96 pid=12648471 ns=30872401
+cycle=97 pid=12652567 ns=30601743
+cycle=98 pid=12656663 ns=30283121
+cycle=99 pid=12660759 ns=29709142
+RESPAWN n=100 min=26058779 p50=34658643 max=65397811
+PHASE_RESPAWN_OK
+=== leak check ===
+procs before/after:
+116
+116
+s4_child leftovers:
+0
+defunct/zombie lines:
+0
+DONE-S4
