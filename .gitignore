@@ -1,0 +1,40 @@
+# Build outputs (QNX binaries have no extension; keep spike outputs out of git)
+*.o
+*.a
+*.so
+*.ifs
+*.bin
+/output/
+/build/
+*.log
+*.out
+*.pid
+
+# Spike binaries (no extension) - committed READMEs/logs only, not built binaries
+spikes/*/s2_rm
+spikes/*/s3_*
+spikes/*/s4_*
+spikes/*/hello
+spikes/**/a.out
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch
+scratch/
+*.tmp
+*.bak
