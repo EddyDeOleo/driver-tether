@@ -1,0 +1,8 @@
+=== start backend, then proxy ===
+READY pid=8847380 path=/dev/spike/s3hung id=0
+READY pid=8867861 path=/dev/spike/s3proxy backend=/dev/spike/s3hung befd=3 id=0
+=== RM client: IDENT + 10 FWD + IDENT + 3 PINGFWD ===
+pre IDENT ok pid=8867861 label=PROXY
+pingfwd=0 rc=0 errno=25(Inappropriate I/O control operation) elapsed_ns=4922349
+pingfwd=1 rc=0 errno=25(Inappropriate I/O control operation) elapsed_ns=2915042
+pingfwd=2 rc=0 errno=25(Inappropriate I/O control operation) elapsed_ns=1100946

@@ -1,0 +1,6 @@
+READY pid=9404438 path=/dev/spike/s3hung id=0
+READY pid=9416727 path=/dev/spike/s3proxy backend=/dev/spike/s3hung befd=3 id=0
+pre IDENT ok pid=9416727 label=PROXY
+pingfwd=0 rc=0 errno=25(Inappropriate I/O control operation) elapsed_ns=1953874
+pingfwd=1 rc=0 errno=25(Inappropriate I/O control operation) elapsed_ns=1273036
+pingfwd=2 rc=0 errno=25(Inappropriate I/O control operation) elapsed_ns=854606

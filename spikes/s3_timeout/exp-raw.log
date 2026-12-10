@@ -1,0 +1,136 @@
+READY pid=8237078 chid=1 info=/tmp/s3hung.info
+clock_getres(MONOTONIC) = 0.001000000 s
+server pid=8237078 chid=1
+TimerTimeout clock=MONOTONIC D=200 ms states=SEND|REPLY
+it=0 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1995351
+it=1 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1670415
+it=2 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1835573
+it=3 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1841522
+it=4 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1727323
+it=5 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2437611
+it=6 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2461665
+it=7 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1527746
+it=8 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2875976
+it=9 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2044205
+it=10 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=3035055
+it=11 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1962158
+it=12 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2064314
+it=13 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2776412
+it=14 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2421706
+it=15 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2435583
+it=16 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1379518
+it=17 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1828236
+it=18 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2058415
+it=19 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1826958
+it=20 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1413564
+it=21 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2664120
+it=22 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2587681
+it=23 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1868864
+it=24 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1609791
+it=25 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1722161
+it=26 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=937620
+it=27 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1482353
+it=28 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2084030
+it=29 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1528035
+it=30 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=3008861
+it=31 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2582206
+it=32 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2347661
+it=33 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2492072
+it=34 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1818000
+it=35 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2657632
+it=36 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2168347
+it=37 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1659085
+it=38 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=3122171
+it=39 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1509831
+it=40 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2964323
+it=41 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1955861
+it=42 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2174694
+it=43 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2423595
+it=44 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1447967
+it=45 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2414107
+it=46 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=3301714
+it=47 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2993636
+it=48 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2029813
+it=49 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1704509
+it=50 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=937698
+it=51 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2364542
+it=52 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=3161386
+it=53 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2038701
+it=54 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2553934
+it=55 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2600717
+it=56 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1913374
+it=57 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=1819561
+it=58 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2355771
+it=59 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=2144829
+SUMMARY n=60 D_ms=200 timeouts=60 other=0(first_errno=0) over_ns min=937620 p50=2064314 p99=3301714 max=3301714
+CLIENT_DONE rc=0
+=== server log tail + received count (expect 60 + ghost):
+got #1 rcvid=1 byte0=0x00 (NOT replying)
+got #2 rcvid=1 byte0=0x01 (NOT replying)
+got #3 rcvid=1 byte0=0x02 (NOT replying)
+got #4 rcvid=1 byte0=0x03 (NOT replying)
+got #5 rcvid=1 byte0=0x04 (NOT replying)
+got #6 rcvid=1 byte0=0x05 (NOT replying)
+got #7 rcvid=1 byte0=0x06 (NOT replying)
+got #8 rcvid=1 byte0=0x07 (NOT replying)
+got #9 rcvid=1 byte0=0x08 (NOT replying)
+got #10 rcvid=1 byte0=0x09 (NOT replying)
+got #11 rcvid=1 byte0=0x0a (NOT replying)
+got #12 rcvid=1 byte0=0x0b (NOT replying)
+got #13 rcvid=1 byte0=0x0c (NOT replying)
+got #14 rcvid=1 byte0=0x0d (NOT replying)
+got #15 rcvid=1 byte0=0x0e (NOT replying)
+got #16 rcvid=1 byte0=0x0f (NOT replying)
+got #17 rcvid=1 byte0=0x10 (NOT replying)
+got #18 rcvid=1 byte0=0x11 (NOT replying)
+got #19 rcvid=1 byte0=0x12 (NOT replying)
+got #20 rcvid=1 byte0=0x13 (NOT replying)
+got #21 rcvid=1 byte0=0x14 (NOT replying)
+got #22 rcvid=1 byte0=0x15 (NOT replying)
+got #23 rcvid=1 byte0=0x16 (NOT replying)
+got #24 rcvid=1 byte0=0x17 (NOT replying)
+got #25 rcvid=1 byte0=0x18 (NOT replying)
+got #26 rcvid=1 byte0=0x19 (NOT replying)
+got #27 rcvid=1 byte0=0x1a (NOT replying)
+got #28 rcvid=1 byte0=0x1b (NOT replying)
+got #29 rcvid=1 byte0=0x1c (NOT replying)
+got #30 rcvid=1 byte0=0x1d (NOT replying)
+got #31 rcvid=1 byte0=0x1e (NOT replying)
+got #32 rcvid=1 byte0=0x1f (NOT replying)
+got #33 rcvid=1 byte0=0x20 (NOT replying)
+got #34 rcvid=1 byte0=0x21 (NOT replying)
+got #35 rcvid=1 byte0=0x22 (NOT replying)
+got #36 rcvid=1 byte0=0x23 (NOT replying)
+got #37 rcvid=1 byte0=0x24 (NOT replying)
+got #38 rcvid=1 byte0=0x25 (NOT replying)
+got #39 rcvid=1 byte0=0x26 (NOT replying)
+got #40 rcvid=1 byte0=0x27 (NOT replying)
+got #41 rcvid=1 byte0=0x28 (NOT replying)
+got #42 rcvid=1 byte0=0x29 (NOT replying)
+got #43 rcvid=1 byte0=0x2a (NOT replying)
+got #44 rcvid=1 byte0=0x2b (NOT replying)
+got #45 rcvid=1 byte0=0x2c (NOT replying)
+got #46 rcvid=1 byte0=0x2d (NOT replying)
+got #47 rcvid=1 byte0=0x2e (NOT replying)
+got #48 rcvid=1 byte0=0x2f (NOT replying)
+got #49 rcvid=1 byte0=0x30 (NOT replying)
+got #50 rcvid=1 byte0=0x31 (NOT replying)
+got #51 rcvid=1 byte0=0x32 (NOT replying)
+got #52 rcvid=1 byte0=0x33 (NOT replying)
+got #53 rcvid=1 byte0=0x34 (NOT replying)
+got #54 rcvid=1 byte0=0x35 (NOT replying)
+got #55 rcvid=1 byte0=0x36 (NOT replying)
+got #56 rcvid=1 byte0=0x37 (NOT replying)
+got #57 rcvid=1 byte0=0x38 (NOT replying)
+got #58 rcvid=1 byte0=0x39 (NOT replying)
+got #59 rcvid=1 byte0=0x3a (NOT replying)
+got #60 rcvid=1 byte0=0x3b (NOT replying)
+60
+0
+=== server still alive:
+ 8237078   1 tmp/s3_hung                   10r RECEIVE        1                           
+=== kill server, client with fresh connect:
+clock_getres(MONOTONIC) = 0.001000000 s
+server pid=8237078 chid=1
+ConnectAttach FAILED: No such process
+DONE-RAW

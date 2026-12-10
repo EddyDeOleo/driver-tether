@@ -1,0 +1,9 @@
+READY pid=10588183 chid=1 flags=0x0
+clock_getres(MONOTONIC) = 0.001000000 s
+server pid=10588183 chid=1
+TimerTimeout clock=MONOTONIC D=200 ms states=SEND|REPLY
+it=0 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=7078965
+it=1 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=4391351
+it=2 ttrc=0 rc=-1 errno=260(Connection timed out) elapsed_over_ns=13138194
+SUMMARY n=3 D_ms=200 timeouts=3 other=0(first_errno=0) over_ns min=4391351 p50=7078965 p99=13138194 max=13138194
+PHASE_A_DONE

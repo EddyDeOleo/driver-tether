@@ -1,0 +1,4 @@
+READY pid=10674199 chid=1 flags=0x2
+clock_getres(MONOTONIC) = 0.001000000 s
+server pid=10674199 chid=1
+TimerTimeout clock=MONOTONIC D=200 ms states=SEND|REPLY

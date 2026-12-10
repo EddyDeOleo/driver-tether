@@ -1,0 +1,1 @@
+qcc -Vgcc_ntox86_64 -Wall -Wextra -std=gnu11 "spikes\s3_timeout\s3_client.c" -o "spikes\s3_timeout\s3_client"

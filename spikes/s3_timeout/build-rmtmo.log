@@ -1,0 +1,22 @@
+qcc -Vgcc_ntox86_64 -Wall -Wextra -std=gnu11 "spikes\s3_timeout\s3_rmtmo.c" -o "spikes\s3_timeout\s3_rmtmo"
+scripts\build.bat : spikes\s3_timeout\s3_rmtmo.c: In function 'main':
+At line:1 char:1
++ scripts\build.bat spikes\s3_timeout\s3_rmtmo.c spikes\s3_timeout\s3_r ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (spikes\s3_timeo...unction 'main'::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+spikes\s3_timeout\s3_rmtmo.c:57:12: warning: format '%ld' expects argument of type 'long int', but argument 4 has type 
+'long long int' [-Wformat=]
+   57 |     printf("rmtmo dcmd=0x%x rc=%d elapsed_ns=%" PRId64 "\n", (unsigned)dcmd,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   58 |            rc,
+   59 |            (int64_t)(t1.tv_sec - t0.tv_sec) * 1000000000LL +
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                            |
+      |                                                            long long int
+   60 |                (int64_t)(t1.tv_nsec - t0.tv_nsec));
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from spikes\s3_timeout\s3_rmtmo.c:8:
+C:/Users/User/qnx800/target/qnx/usr/include/inttypes.h:51:41: note: format string is defined here
+   51 | #define PRId64                  _FMT64 "d"

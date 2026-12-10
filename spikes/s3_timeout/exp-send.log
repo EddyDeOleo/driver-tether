@@ -1,0 +1,5 @@
+READY pid=10895378 path=/dev/spike/s3hung id=0
+=== wedge backend with background HANG (60s timer, will pend-ack) ===
+READY pid=10895378 path=/dev/spike/s3hung id=0
+hungrm: HANG entered, never returning
+=== SEND-state PING with 200ms timer (expect fire or hang) ===

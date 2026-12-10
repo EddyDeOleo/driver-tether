@@ -1,0 +1,18 @@
+READY pid=11403282 path=/dev/spike/s3hung id=0
+proxy: rawcoid=5
+READY pid=11415577 path=/dev/spike/s3proxy backend=/dev/spike/s3hung befd=3 id=0
+=== background FWD (will stick), then slay backend ===
+--- states while stuck:
+11403282   1 tmp/s3_hungrm                 10r NANOSLEEP                                  
+11415577   1 tmp/s3_proxy                  10r REPLY          11403282                    
+11452444   1 tmp/s3_rmtmo                  10r REPLY          11415577                    
+--- background client output after backend death:
+rmtmo dcmd=0x5e3 rc=3 elapsed_ns=3591428035
+--- proxy log:
+proxy: rawcoid=5
+READY pid=11415577 path=/dev/spike/s3proxy backend=/dev/spike/s3hung befd=3 id=0
+--- proxy next forward (fast fail?):
+rmtmo dcmd=0x5e3 rc=3 elapsed_ns=902657
+--- proxy IDENT (alive?):
+rmtmo dcmd=0x5e2 rc=25 elapsed_ns=875689
+DONE-DEATH

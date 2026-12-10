@@ -14,6 +14,7 @@
 
 # Spike binaries (no extension) - committed READMEs/logs only, not built binaries
 spikes/*/s2_rm
+spikes/*/s2_client
 spikes/*/s3_*
 spikes/*/s4_*
 spikes/*/hello
