@@ -1,0 +1,12 @@
+/bin:
+cp
+ksh
+rm
+sh
+
+/usr/bin:
+ssh
+---
+/proc/boot/pidin
+/proc/boot/ksh
+/proc/boot/sh

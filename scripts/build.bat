@@ -30,7 +30,8 @@ if not exist "%SRC%" (
   echo build.bat: source not found: "%SRC%"
   exit /b 2
 )
-call "%QNX_SDP_ENV%"
+call "%QNX_SDP_ENV%" >NUL
+@echo off
 if errorlevel 1 (
   echo build.bat: failed to activate "%QNX_SDP_ENV%"
   exit /b 1
