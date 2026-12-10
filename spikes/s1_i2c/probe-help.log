@@ -1,0 +1,7 @@
+=== --help log:
+/tmp/stub-i2c: Unrecognized option '--h'
+=== /dev/i2c:
+ls: /dev/i2c*: No such file or directory
+=== procs:
+=== use output:
+There is no usage message in /tmp/stub-i2c.

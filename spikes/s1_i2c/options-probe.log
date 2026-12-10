@@ -1,0 +1,21 @@
+--- args: [-h] log:
+dev:
+/dev/i2c0
+--- args: [-v] log:
+dev:
+/dev/i2c0
+--- args: [-u 3] log:
+dev:
+/dev/i2c0
+--- args: [-b 100000] log:
+dev:
+/dev/i2c0
+--- args: [-n /dev/shadow0] log:
+dev:
+/dev/i2c0
+--- args: [-U 5] log:
+dev:
+/dev/i2c0
+=== final:
+ls: /dev/i2c*: No such file or directory
+0

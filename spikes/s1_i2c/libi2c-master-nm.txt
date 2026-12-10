@@ -1,0 +1,258 @@
+
+devctl.o:
+                 U __stack_chk_fail
+                 U __stack_chk_guard
+                 U _GLOBAL_OFFSET_TABLE_
+                 U _i2c_bus_reset
+0000000000000000 T _i2c_devctl
+                 U _i2c_master_recv
+                 U _i2c_master_regacc
+                 U _i2c_master_send
+                 U _i2c_master_sendrecv
+                 U _i2c_master_sends
+                 U iofunc_devctl_default
+
+lib.o:
+0000000000000000 r .LC0
+0000000000000000 r .LC1
+                 U __fprintf_chk
+                 U __get_errno_ptr
+                 U __stack_chk_fail
+                 U __stack_chk_guard
+                 U _GLOBAL_OFFSET_TABLE_
+0000000000000100 T _i2c_initlib
+                 U _Stderr
+                 U fwrite
+                 U i2c_master_getfuncs
+0000000000000080 t stub_abort
+00000000000000e0 t stub_bus_reset
+0000000000000030 t stub_ctl
+00000000000000a0 t stub_driver_info
+0000000000000010 t stub_fini
+0000000000000000 t stub_init
+0000000000000060 t stub_set_bus_speed
+0000000000000040 t stub_set_slave_addr
+0000000000000020 t stub_status
+00000000000000c0 t stub_version_info
+
+main.o:
+0000000000000000 r .LC0
+0000000000000017 r .LC1
+00000000000000da r .LC10
+0000000000000031 r .LC2
+0000000000000048 r .LC3
+0000000000000000 r .LC4
+0000000000000063 r .LC5
+000000000000007c r .LC6
+0000000000000087 r .LC7
+00000000000000a5 r .LC8
+00000000000000bc r .LC9
+                 U __fprintf_chk
+                 U __get_errno_ptr
+                 U __snprintf_chk
+                 U __stack_chk_fail
+                 U __stack_chk_guard
+                 U _GLOBAL_OFFSET_TABLE_
+                 U _i2c_devctl
+0000000000000020 t _i2c_fini
+                 U _i2c_initlib
+                 U _i2c_ocb_calloc
+                 U _i2c_ocb_free
+                 U _i2c_options
+                 U _Stderr
+                 U atomic_set
+                 U dispatch_create
+                 U dispatch_destroy
+0000000000000008 b done
+0000000000000000 t exit_signal
+                 U free
+                 U fwrite
+                 U iofunc_attr_init_sized
+                 U iofunc_func_init
+0000000000000000 T main
+                 U perror
+                 U procmgr_daemon
+                 U resmgr_attach
+                 U resmgr_block
+                 U resmgr_context_alloc
+                 U resmgr_context_free
+                 U resmgr_detach
+                 U resmgr_handler
+                 U secpol_close
+0000000000000000 b secpol_hdl
+                 U secpol_open
+                 U secpol_resmgr_attach
+                 U secpol_transition_type
+                 U sigaction
+                 U sigaddset
+                 U sigemptyset
+                 U strerror
+
+ocb.o:
+0000000000000000 T _i2c_ocb_calloc
+0000000000000030 T _i2c_ocb_free
+                 U calloc
+                 U free
+
+options.o:
+0000000000000000 r .LC0
+0000000000000028 r .LC1
+                 U __fprintf_chk
+                 U _GLOBAL_OFFSET_TABLE_
+0000000000000000 T _i2c_options
+                 U _Stderr
+                 U optind
+                 U strtol
+                 U strtoul
+
+recv.o:
+0000000000000000 r .LC0
+0000000000000006 r .LC1
+000000000000000d r .LC2
+0000000000000000 r .LC3
+0000000000000058 r .LC4
+0000000000000025 r .LC5
+00000000000000a0 r .LC6
+000000000000003f r .LC7
+0000000000000000 r __func__.0
+                 U __get_errno_ptr
+0000000000000000 T _i2c_master_recv
+                 U check_mstatus
+                 U i2c_buf_grow
+                 U i2c_slogf
+                 U strerror
+
+regacc.o:
+0000000000000000 r .LC0
+0000000000000006 r .LC1
+0000000000000110 r .LC10
+0000000000000063 r .LC11
+0000000000000148 r .LC12
+0000000000000080 r .LC13
+0000000000000188 r .LC14
+000000000000009a r .LC15
+00000000000001b0 r .LC16
+00000000000000b5 r .LC17
+00000000000000cf r .LC18
+00000000000000d4 r .LC19
+000000000000000d r .LC2
+00000000000000ef r .LC20
+00000000000000f7 r .LC21
+0000000000000112 r .LC22
+0000000000000125 r .LC23
+00000000000001d8 r .LC24
+0000000000000200 r .LC25
+000000000000001e r .LC3
+0000000000000000 r .LC4
+0000000000000040 r .LC5
+0000000000000080 r .LC6
+0000000000000038 r .LC7
+0000000000000054 r .LC8
+00000000000000d0 r .LC9
+0000000000000000 r __func__.0
+                 U __get_errno_ptr
+0000000000000000 T _i2c_master_regacc
+                 U _i2c_sends
+                 U check_mstatus
+                 U i2c_buf_grow
+                 U i2c_slogf
+                 U memcpy
+                 U resmgr_msgget
+                 U strerror
+
+reset.o:
+0000000000000000 T _i2c_bus_reset
+
+send.o:
+0000000000000000 r .LC0
+0000000000000006 r .LC1
+000000000000000d r .LC2
+0000000000000000 r .LC3
+0000000000000048 r .LC4
+0000000000000025 r .LC5
+0000000000000098 r .LC6
+0000000000000042 r .LC7
+00000000000000d8 r .LC8
+000000000000005c r .LC9
+0000000000000000 r __func__.0
+                 U __get_errno_ptr
+0000000000000000 T _i2c_master_send
+                 U check_mstatus
+                 U i2c_buf_grow
+                 U i2c_slogf
+                 U resmgr_msgget
+                 U strerror
+
+sendrecv.o:
+0000000000000000 r .LC0
+0000000000000006 r .LC1
+0000000000000060 r .LC10
+0000000000000069 r .LC11
+000000000000006e r .LC12
+000000000000000d r .LC2
+0000000000000000 r .LC3
+0000000000000048 r .LC4
+0000000000000080 r .LC5
+0000000000000029 r .LC6
+00000000000000c0 r .LC7
+0000000000000046 r .LC8
+0000000000000100 r .LC9
+0000000000000000 r __func__.0
+                 U __get_errno_ptr
+0000000000000000 T _i2c_master_sendrecv
+                 U check_mstatus
+                 U i2c_buf_grow
+                 U i2c_slogf
+                 U resmgr_msgget
+                 U strerror
+
+sends.o:
+0000000000000000 r .LC0
+0000000000000006 r .LC1
+0000000000000053 r .LC10
+0000000000000064 r .LC11
+000000000000007d r .LC12
+00000000000000c8 r .LC13
+0000000000000098 r .LC14
+0000000000000118 r .LC15
+00000000000000b5 r .LC16
+000000000000000d r .LC2
+0000000000000000 r .LC3
+0000000000000030 r .LC4
+0000000000000068 r .LC5
+0000000000000028 r .LC6
+000000000000002d r .LC7
+0000000000000037 r .LC8
+0000000000000090 r .LC9
+0000000000000000 r __func__.0
+0000000000000018 r __func__.1
+                 U __get_errno_ptr
+00000000000002a0 T _i2c_master_sends
+0000000000000000 T _i2c_sends
+                 U check_mstatus
+                 U i2c_buf_grow
+                 U i2c_slogf
+                 U resmgr_msgget
+                 U strerror
+
+slogf.o:
+                 U __stack_chk_fail
+                 U __stack_chk_guard
+                 U _GLOBAL_OFFSET_TABLE_
+0000000000000000 T i2c_slogf
+                 U vslogf
+
+utils.o:
+0000000000000000 r .LC0
+0000000000000030 r .LC1
+0000000000000058 r .LC2
+0000000000000080 r .LC3
+0000000000000000 r .LC4
+000000000000001e r .LC5
+000000000000003c r .LC6
+00000000000000a8 r .LC7
+                 U calloc
+0000000000000000 T check_mstatus
+                 U free
+00000000000001d0 T i2c_buf_grow
+                 U i2c_slogf

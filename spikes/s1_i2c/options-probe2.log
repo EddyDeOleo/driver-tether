@@ -1,0 +1,31 @@
+--- args: [-Z]
+log:
+dev:
+/dev/i2c0
+pid:
+ 1851413   1 tmp/stub-i2c                  10r RECEIVE        1                           
+--- args: [--unit=3]
+log:
+dev:
+/dev/i2c0
+pid:
+ 1916949   1 tmp/stub-i2c                  10r RECEIVE        1                           
+--- args: [3]
+log:
+dev:
+/dev/i2c0
+pid:
+ 1982485   1 tmp/stub-i2c                  10r RECEIVE        1                           
+--- args: [--bogus]
+log:
+dev:
+/dev/i2c0
+pid:
+ 2048021   1 tmp/stub-i2c                  10r RECEIVE        1                           
+--- args: [-b fast]
+log:
+dev:
+/dev/i2c0
+pid:
+ 2113557   1 tmp/stub-i2c                  10r RECEIVE        1                           
+ls: /dev/i2c*: No such file or directory

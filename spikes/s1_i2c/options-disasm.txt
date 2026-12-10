@@ -1,0 +1,124 @@
+
+options.o:     file format elf64-x86-64
+
+Contents of section .rodata.str1.8:
+ 0000 25733a20 4d697373 696e6720 61726775  %s: Missing argu
+ 0010 6d656e74 20666f72 20272d2d 2563270a  ment for '--%c'.
+ 0020 00000000 00000000 25733a20 556e7265  ........%s: Unre
+ 0030 636f676e 697a6564 206f7074 696f6e20  cognized option 
+ 0040 272d2d25 63270a00                    '--%c'..        
+
+options.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <_i2c_options>:
+   0:	48 b8 00 00 00 00 a0 	movabs $0x186a000000000,%rax
+   7:	86 01 00 
+   a:	55                   	push   %rbp
+   b:	48 89 e5             	mov    %rsp,%rbp
+   e:	41 57                	push   %r15
+  10:	41 56                	push   %r14
+  12:	41 55                	push   %r13
+  14:	41 54                	push   %r12
+  16:	53                   	push   %rbx
+  17:	48 83 ec 08          	sub    $0x8,%rsp
+  1b:	48 89 07             	mov    %rax,(%rdi)
+  1e:	83 fe 01             	cmp    $0x1,%esi
+  21:	0f 8e 55 01 00 00    	jle    17c <_i2c_options+0x17c>
+  27:	49 89 ff             	mov    %rdi,%r15
+  2a:	41 89 f6             	mov    %esi,%r14d
+  2d:	49 89 d5             	mov    %rdx,%r13
+  30:	41 bc 01 00 00 00    	mov    $0x1,%r12d
+  36:	b8 01 00 00 00       	mov    $0x1,%eax
+  3b:	eb 63                	jmp    a0 <_i2c_options+0xa0>
+  3d:	0f 1f 00             	nopl   (%rax)
+  40:	80 7a 01 2d          	cmpb   $0x2d,0x1(%rdx)
+  44:	75 6f                	jne    b5 <_i2c_options+0xb5>
+  46:	80 7a 02 00          	cmpb   $0x0,0x2(%rdx)
+  4a:	74 69                	je     b5 <_i2c_options+0xb5>
+  4c:	49 8b 7c 0d 08       	mov    0x8(%r13,%rcx,1),%rdi
+  51:	49 63 f4             	movslq %r12d,%rsi
+  54:	49 8d 74 f5 00       	lea    0x0(%r13,%rsi,8),%rsi
+  59:	48 89 3e             	mov    %rdi,(%rsi)
+  5c:	80 7a 03 00          	cmpb   $0x0,0x3(%rdx)
+  60:	0f 84 82 00 00 00    	je     e8 <_i2c_options+0xe8>
+  66:	48 8d 7a 03          	lea    0x3(%rdx),%rdi
+  6a:	8d 58 01             	lea    0x1(%rax),%ebx
+  6d:	48 63 c3             	movslq %ebx,%rax
+  70:	49 8b 44 c5 00       	mov    0x0(%r13,%rax,8),%rax
+  75:	48 89 06             	mov    %rax,(%rsi)
+  78:	44 0f be 42 02       	movsbl 0x2(%rdx),%r8d
+  7d:	41 80 f8 62          	cmp    $0x62,%r8b
+  81:	0f 84 a9 00 00 00    	je     130 <_i2c_options+0x130>
+  87:	41 80 f8 75          	cmp    $0x75,%r8b
+  8b:	75 7d                	jne    10a <_i2c_options+0x10a>
+  8d:	31 d2                	xor    %edx,%edx
+  8f:	31 f6                	xor    %esi,%esi
+  91:	e8 00 00 00 00       	call   96 <_i2c_options+0x96>
+  96:	41 89 07             	mov    %eax,(%r15)
+  99:	89 d8                	mov    %ebx,%eax
+  9b:	41 39 de             	cmp    %ebx,%r14d
+  9e:	7e 23                	jle    c3 <_i2c_options+0xc3>
+  a0:	48 63 d0             	movslq %eax,%rdx
+  a3:	48 8d 0c d5 00 00 00 	lea    0x0(,%rdx,8),%rcx
+  aa:	00 
+  ab:	49 8b 54 d5 00       	mov    0x0(%r13,%rdx,8),%rdx
+  b0:	80 3a 2d             	cmpb   $0x2d,(%rdx)
+  b3:	74 8b                	je     40 <_i2c_options+0x40>
+  b5:	8d 58 01             	lea    0x1(%rax),%ebx
+  b8:	41 83 c4 01          	add    $0x1,%r12d
+  bc:	89 d8                	mov    %ebx,%eax
+  be:	41 39 de             	cmp    %ebx,%r14d
+  c1:	7f dd                	jg     a0 <_i2c_options+0xa0>
+  c3:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # ca <_i2c_options+0xca>
+  ca:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+  d0:	48 83 c4 08          	add    $0x8,%rsp
+  d4:	44 89 e0             	mov    %r12d,%eax
+  d7:	5b                   	pop    %rbx
+  d8:	41 5c                	pop    %r12
+  da:	41 5d                	pop    %r13
+  dc:	41 5e                	pop    %r14
+  de:	41 5f                	pop    %r15
+  e0:	5d                   	pop    %rbp
+  e1:	c3                   	ret
+  e2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  e8:	83 c0 01             	add    $0x1,%eax
+  eb:	41 39 c6             	cmp    %eax,%r14d
+  ee:	7e 09                	jle    f9 <_i2c_options+0xf9>
+  f0:	80 3f 2d             	cmpb   $0x2d,(%rdi)
+  f3:	0f 85 71 ff ff ff    	jne    6a <_i2c_options+0x6a>
+  f9:	44 0f be 42 02       	movsbl 0x2(%rdx),%r8d
+  fe:	41 80 f8 62          	cmp    $0x62,%r8b
+ 102:	74 44                	je     148 <_i2c_options+0x148>
+ 104:	41 80 f8 75          	cmp    $0x75,%r8b
+ 108:	74 66                	je     170 <_i2c_options+0x170>
+ 10a:	49 8b 4d 00          	mov    0x0(%r13),%rcx
+ 10e:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 115 <_i2c_options+0x115>
+ 115:	48 8d 15 00 00 00 00 	lea    0x0(%rip),%rdx        # 11c <_i2c_options+0x11c>
+ 11c:	31 c0                	xor    %eax,%eax
+ 11e:	be 01 00 00 00       	mov    $0x1,%esi
+ 123:	e8 00 00 00 00       	call   128 <_i2c_options+0x128>
+ 128:	41 bc ff ff ff ff    	mov    $0xffffffff,%r12d
+ 12e:	eb a0                	jmp    d0 <_i2c_options+0xd0>
+ 130:	31 d2                	xor    %edx,%edx
+ 132:	31 f6                	xor    %esi,%esi
+ 134:	e8 00 00 00 00       	call   139 <_i2c_options+0x139>
+ 139:	41 89 47 04          	mov    %eax,0x4(%r15)
+ 13d:	e9 57 ff ff ff       	jmp    99 <_i2c_options+0x99>
+ 142:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+ 148:	49 8b 4d 00          	mov    0x0(%r13),%rcx
+ 14c:	41 b8 62 00 00 00    	mov    $0x62,%r8d
+ 152:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 159 <_i2c_options+0x159>
+ 159:	48 8d 15 00 00 00 00 	lea    0x0(%rip),%rdx        # 160 <_i2c_options+0x160>
+ 160:	be 01 00 00 00       	mov    $0x1,%esi
+ 165:	31 c0                	xor    %eax,%eax
+ 167:	e8 00 00 00 00       	call   16c <_i2c_options+0x16c>
+ 16c:	eb ba                	jmp    128 <_i2c_options+0x128>
+ 16e:	66 90                	xchg   %ax,%ax
+ 170:	49 8b 4d 00          	mov    0x0(%r13),%rcx
+ 174:	41 b8 75 00 00 00    	mov    $0x75,%r8d
+ 17a:	eb d6                	jmp    152 <_i2c_options+0x152>
+ 17c:	41 bc 01 00 00 00    	mov    $0x1,%r12d
+ 182:	e9 3c ff ff ff       	jmp    c3 <_i2c_options+0xc3>

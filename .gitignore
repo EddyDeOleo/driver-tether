@@ -17,6 +17,8 @@ spikes/*/s2_rm
 spikes/*/s3_*
 spikes/*/s4_*
 spikes/*/hello
+spikes/*/stub-i2c
+spikes/*/s1_client-i2c
 spikes/**/a.out
 
 # Python caches

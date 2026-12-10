@@ -1,0 +1,12 @@
+-rw-r--r--  1 root root 13832 2026-12-10 22:44 /tmp/s1_client-i2c
+/dev/i2c0
+sizeof(i2c_send_t)=16 sizeof(i2c_sendrecv_t)=20
+DRIVER_INFO rc=0 speed_mode=0x3 addr_mode=0x2 verbosity=0 caps=0x0
+SEND rc=0
+SENDRECV rc=0
+rx area (4 bytes): deh adh a2h a3h
+SENDRECV LOOPBACK OK
+STATUS rc=0 status=0x1
+S1 CLIENT ALL OK
+CLIENT_EXIT:0
+ls: /dev/i2c*: No such file or directory

@@ -1,0 +1,27 @@
+--- args: [--u 3]
+log:
+dev:
+/dev/i2c3
+--- args: [--u9]
+log:
+dev:
+/dev/i2c9
+--- args: [--b 400000]
+log:
+dev:
+/dev/i2c0
+--- args: [--x]
+log:
+/tmp/stub-i2c: Unrecognized option '--x'
+dev:
+ls: /dev/i2c*: No such file or directory
+--- args: [--u]
+log:
+/tmp/stub-i2c: Missing argument for '--u'
+dev:
+ls: /dev/i2c*: No such file or directory
+=== txn on /dev/i2c9 via -n:
+data: deh adh
+Data recvd: deh adh a2h a3h
+EXIT:0
+ls: /dev/i2c*: No such file or directory

@@ -1,0 +1,18 @@
+=== T1 isend 3 bytes:
+data: 1h 2h 3h
+EXIT:0
+=== T2 isendrecv send2/recv4:
+data: 1h 2h
+Data recvd: 1h 2h a2h a3h
+EXIT:0
+=== T3 isendrecv -r send1/recv8:
+data: ffh
+Data recvd: ffh a1h a2h a3h a4h a5h a6h a7h
+EXIT:0
+=== T4 isend -b speed:
+data: aah
+EXIT:0
+=== T5 10-bit addr:
+data: 10h
+Data recvd: 10h a1h
+EXIT:0
