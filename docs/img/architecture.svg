@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b00000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+  <text x="800" y="58" text-anchor="middle" font-size="34" font-weight="bold" fill="#111111">DriverTether - component diagram (product only)</text>
+
+  <!-- Clients column -->
+  <rect x="40" y="100" width="340" height="64" fill="#1a3a5c"/>
+  <text x="210" y="141" text-anchor="middle" font-size="26" fill="#ffffff">Clients</text>
+  <rect x="40" y="180" width="340" height="100" fill="#ffffff" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="210" y="220" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">bench-client</text>
+  <text x="210" y="252" text-anchor="middle" font-size="20" fill="#333333">paced traffic + CSV</text>
+  <rect x="40" y="300" width="340" height="100" fill="#ffffff" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="210" y="340" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">isend / isendrecv</text>
+  <text x="210" y="372" text-anchor="middle" font-size="20" fill="#333333">stock QNX utils</text>
+
+  <!-- Proxy column -->
+  <rect x="460" y="100" width="440" height="64" fill="#1a3a5c"/>
+  <text x="680" y="128" text-anchor="middle" font-size="26" fill="#ffffff">tether-i2c on /dev/i2c0</text>
+  <text x="680" y="154" text-anchor="middle" font-size="20" fill="#dddddd">(public node)</text>
+  <rect x="480" y="180" width="400" height="76" fill="#e8f1fb" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="680" y="227" text-anchor="middle" font-size="23" fill="#111111">fixed thread pool x8</text>
+  <rect x="480" y="272" width="400" height="76" fill="#e8f1fb" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="680" y="319" text-anchor="middle" font-size="23" fill="#111111">validation + forwarding</text>
+  <rect x="480" y="364" width="400" height="76" fill="#e8f1fb" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="680" y="411" text-anchor="middle" font-size="23" fill="#111111">in-flight table + watchdog</text>
+  <rect x="480" y="456" width="400" height="76" fill="#e8f1fb" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="680" y="503" text-anchor="middle" font-size="23" fill="#111111">supervisor: spawn/respawn/init</text>
+  <rect x="480" y="548" width="400" height="76" fill="#e8f1fb" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="680" y="595" text-anchor="middle" font-size="23" fill="#111111">incident ring (256) + log file</text>
+
+  <!-- Backend column -->
+  <rect x="1120" y="100" width="440" height="64" fill="#1a3a5c"/>
+  <text x="1340" y="128" text-anchor="middle" font-size="26" fill="#ffffff">backend-i2c on /dev/i2c1</text>
+  <text x="1340" y="154" text-anchor="middle" font-size="20" fill="#dddddd">(private node)</text>
+  <rect x="1140" y="180" width="400" height="110" fill="#e9f7ec" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="1340" y="224" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">libi2c-master resmgr</text>
+  <text x="1340" y="256" text-anchor="middle" font-size="20" fill="#333333">QNX I2C framework library</text>
+  <rect x="1140" y="310" width="400" height="110" fill="#e9f7ec" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="1340" y="354" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">256 simulated registers</text>
+  <text x="1340" y="386" text-anchor="middle" font-size="20" fill="#333333">in-memory, no real bus</text>
+
+  <!-- Satellites -->
+  <rect x="460" y="668" width="440" height="84" fill="#ffffff" stroke="#555555" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="680" y="702" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">tetherctl</text>
+  <text x="680" y="732" text-anchor="middle" font-size="20" fill="#333333">offline log reader (no proxy control)</text>
+  <rect x="1120" y="668" width="440" height="84" fill="#ffffff" stroke="#b00000" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="1340" y="702" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">faultforge.sh</text>
+  <text x="1340" y="732" text-anchor="middle" font-size="20" fill="#333333">external signal injector</text>
+
+  <!-- Arrows -->
+  <line x1="380" y1="230" x2="470" y2="230" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="425" y="218" text-anchor="middle" font-size="20" fill="#111111">devctl()</text>
+  <line x1="380" y1="350" x2="470" y2="310" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="880" y1="285" x2="1110" y2="285" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1000" y="252" text-anchor="middle" font-size="20" fill="#111111">devctl()</text>
+  <text x="1000" y="274" text-anchor="middle" font-size="20" fill="#111111">per call</text>
+  <line x1="880" y1="402" x2="1110" y2="402" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1000" y="366" text-anchor="middle" font-size="20" fill="#111111">SIGKILL</text>
+  <text x="1000" y="388" text-anchor="middle" font-size="20" fill="#111111">if older than A</text>
+  <line x1="880" y1="494" x2="1130" y2="425" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1060" y="488" text-anchor="middle" font-size="20" fill="#111111">spawn</text>
+  <line x1="680" y1="532" x2="680" y2="540" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="680" y1="624" x2="680" y2="660" stroke="#555555" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arr)"/>
+  <text x="810" y="652" text-anchor="middle" font-size="20" fill="#333333">reads file only</text>
+  <line x1="1340" y1="660" x2="1340" y2="430" stroke="#b00000" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arrR)"/>
+  <text x="1450" y="550" text-anchor="middle" font-size="20" fill="#b00000">slay -h / -9</text>
+
+  <text x="800" y="830" text-anchor="middle" font-size="20" fill="#333333">Sources: src/tether-i2c, src/backend-i2c, src/bench-client, scripts/faultforge.sh, src/tetherctl</text>
+  <text x="800" y="862" text-anchor="middle" font-size="20" fill="#333333">Title env (video): QNX 8.0 x86_64 - QEMU 11.1.0 TCG. All timings QEMU/TCG, not real hardware.</text>
+</svg>

@@ -22,22 +22,10 @@ are the native primitives, so the design is small.
 
 ## How it works
 
-```
-                        +---------------- tether-i2c ------------------+
-                        | public /dev/i2c0 (_RESMGR_FLAG_BEFORE)      |
-clients --devctl-->     | fixed pool(8): validate -> open be -> fwd   |
-  (bench-client,        | watchdog thread: attempt > A -> SIGKILL be   |
-   isend/isendrecv)     | supervisor: respawn -> path wait -> --init  |
-                        | incident ring(256) -> --log                 |
-                        +------------------+--------------------------+
-                                           | per-call devctl to private path
-                                           v
-                                     /dev/i2c1 (backend-i2c,
-                                      i2c_master_getfuncs module,
-                                      256 simulated registers)
+![DriverTether component diagram: clients talk devctl to tether-i2c on the public node, which forwards per call to backend-i2c on the private node; faultforge.sh injects signals externally; tetherctl reads the incident log file offline.](docs/img/architecture.svg)
 
-faults in from scripts/faultforge.sh (slay -h/-9); SIGTERM stops both.
-```
+Sequence diagram of one hang recovery and the supervisor state machine:
+`docs/architecture.md` (Mermaid, with per-element source notes).
 
 - **Proxy** (`src/tether-i2c/`): fixed-size thread pool, per-attempt
   watchdog (deadline **A**, default 100 ms) over an in-flight table, and a

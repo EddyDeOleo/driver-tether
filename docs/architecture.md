@@ -1,13 +1,100 @@
 # DriverTether architecture (as built, Day 2)
 
-## Components
+## Diagrams (product only; no spikes, no tests)
 
+### a. Components
+
+```mermaid
+flowchart TB
+    subgraph CL["Clients (any devctl app)"]
+        BC["bench-client\npaced traffic + CSV"]
+        IS["isend / isendrecv\nstock QNX utils"]
+    end
+    subgraph PX["tether-i2c on /dev/i2c0 (public node)"]
+        POOL["fixed thread pool x8"]
+        FWD["validation + forwarding"]
+        SLOT["in-flight table + watchdog"]
+        SUP["supervisor\nspawn / respawn / init"]
+        INC["incident ring (256)\n+ --log file"]
+    end
+    subgraph BE["backend-i2c on /dev/i2c1 (private node)"]
+        LIB["libi2c-master resmgr"]
+        REG["256 simulated registers"]
+    end
+    FF["faultforge.sh\nexternal signal injector"]
+    TC["tetherctl\noffline log reader"]
+    BC -->|"devctl()"| POOL
+    IS -->|"devctl()"| POOL
+    POOL --> FWD
+    FWD -->|"devctl() per call"| LIB
+    FWD -.-> SLOT
+    SLOT -->|"SIGKILL, attempt older than A"| BE
+    SUP -->|"posix_spawn / respawn"| BE
+    SUP --> INC
+    FF -.->|"slay -h / -9"| BE
+    INC -.->|"reads file only, never controls"| TC
 ```
-clients --> /dev/i2c0 (tether-i2c proxy) --> /dev/i2c1 (backend-i2c)
-                     |
-                     +-- spawns / kills / respawns the backend, keeps the
-                         incident log, replays --init after each respawn
+
+Sources: `src/tether-i2c/{main,fwd,sup,watch}.c`, `src/backend-i2c/`,
+`src/bench-client/`, `scripts/faultforge.sh`, `src/tetherctl/`.
+`tetherctl` only pretty-prints the incident log file; it sends nothing
+to the proxy. `faultforge.sh` only signals the backend process.
+
+### b. One hang recovery (sequence, with measured numbers)
+
+```mermaid
+sequenceDiagram
+    participant C as client (bench-client)
+    participant P as proxy pool thread
+    participant W as watchdog
+    participant S as supervisor
+    participant B as backend
+    C->>P: devctl SENDRECV (slot, t0)
+    P->>B: open + devctl per call (blocks: held)
+    Note over P,B: attempt age passes A = 100 ms
+    W->>W: slot older than A, same generation
+    W->>B: SIGKILL
+    B-->>P: stuck forward unblocks with ESRCH
+    S->>B: respawn (posix_spawn)
+    S->>S: wait private path + --init replay
+    S->>P: HEALTHY, incident logged (recovery ~40-50 ms)
+    alt failfast
+        P-->>C: EAGAIN / ETIMEDOUT, bounded (~106 ms)
+    else replay, SENDRECV only
+        P->>B: re-forward once within D
+        P-->>C: success, 0 visible errors (~147 ms)
+    end
+    Note over P,C: SEND writes are never replayed
 ```
+
+Sources: `src/tether-i2c/{main.c:io_devctl,fwd.c,watch.c:watch_thread,
+sup.c:do_recovery}`. Numbers (QEMU/TCG, not real hardware): A = 100 ms
+(config); T-03 worst 105.5 ms; T-05 worst 146.9 ms, 0 errors;
+recovery 41-47 ms in T-03/T-04/T-05/T-14 logs (`m5-test.log`; one T-14
+run logged 64 ms).
+
+### c. Supervisor state machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> STARTING: sup_init
+    STARTING --> HEALTHY: spawn + path + init ok
+    STARTING --> STARTING: attempt failed, backoff retry
+    HEALTHY --> RECOVERING: watchdog age>A, or ESRCH noticed
+    RECOVERING --> HEALTHY: respawn + path + init ok
+    RECOVERING --> RECOVERING: attempt failed, backoff retry
+    HEALTHY --> STOPPING: SIGTERM/SIGINT
+    RECOVERING --> STOPPING: SIGTERM/SIGINT
+    STARTING --> STOPPING: SIGTERM/SIGINT
+    STOPPING --> [*]
+```
+
+Sources: states `src/tether-i2c/tether.h:74-77`; STARTING set
+`sup.c:113`, recovered `sup.c:304`, failures retried `sup.c:313-327`,
+noticed `sup.c:177-178`, watchdog `watch.c:104-119`, shutdown
+`main.c:385-388` -> `sup.c:379`. No other states exist.
+
+## Components
 
 - `src/tether-i2c/`: proxy resource manager + supervisor in one
   process (`main.c` attach/dispatch/devctl/reply, `fwd.c` validation
