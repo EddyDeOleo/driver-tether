@@ -1,0 +1,117 @@
+# DriverTether
+
+A supervisor for QNX I2C drivers. A proxy resource manager owns the public
+device name and forwards transactions to a backend driver. Every client
+call returns within a total budget **D** even if the backend hangs or dies,
+the backend is recovered without a reboot, and incidents are logged.
+
+Built for the QNX Global Hackathon 2026. Day 1 validated the risky
+assumptions with throwaway spikes (kept under `spikes/`); Day 2 built this
+core. See `docs/day1-findings.md` and `docs/day2-status.md`.
+
+## How it works
+
+```
+clients -> /dev/i2c0 (tether-i2c proxy, _RESMGR_FLAG_BEFORE) -> /dev/i2c1 (backend-i2c)
+```
+
+- **Proxy** (`src/tether-i2c/`): fixed-size thread pool, per-attempt
+  watchdog (deadline **A**, default 100 ms) over an in-flight table, and a
+  supervisor thread (spawn, respawn, bounded path wait, `--init` replay).
+  States: STARTING -> HEALTHY -> RECOVERING -> HEALTHY.
+- **Detection**: hangs trip the watchdog (SIGKILL unblocks stuck forwards
+  with ESRCH); deaths surface as ESRCH / failed opens on the next attempt.
+  `TimerTimeout` is deliberately NOT used against the resource-manager
+  backend: Day 1 proved the unblock pends on the hung server's ack, so a
+  timeout never fires. The watchdog + SIGKILL design bounds every path.
+- **Policies**: `failfast` returns EAGAIN immediately during recovery;
+  `replay` re-forwards an idempotent read (SENDRECV only, never SEND)
+  once after recovery within D.
+- **Backend** (`src/backend-i2c/`): software-only I2C driver with 256
+  simulated registers and a `0xFE` write counter for test observability.
+- **bench-client** (`src/bench-client/`): paced traffic + per-call CSV
+  latencies with a min/p50/p99/max summary.
+- **faultforge.sh** (`scripts/`): `hang` (SIGSTOP), `kill` (SIGKILL),
+  `status` for the backend in the guest.
+
+Client-visible errors (all real `errno.h` constants): `ETIMEDOUT` (attempt
+or budget exceeded), `EAGAIN` (recovering, retry), `EIO` (backend failed),
+`EINVAL` (bad parameters). ESRCH from a forward is internal only ("backend
+gone") and never surfaces under a documented policy.
+
+## Exact environment
+
+- QNX SDP 8.0 at `C:\Users\User\qnx800`; every QNX tool runs after
+  `C:\Users\User\qnx800\qnxsdp-env.bat`. Compiler:
+  `qcc -Vgcc_ntox86_64 -Wall -Wextra -std=gnu11` (clean, no warnings).
+- Target VM `qnxvm` (`C:\Users\User\qnx-vm`, started by `start-qemu.bat`,
+  TCG, SSH on 127.0.0.1:2222). If port 2222 answers, do not start a
+  second VM.
+- SSH: `ssh -p 2222 -i C:\Users\User\.ssh\id_ed25519 root@127.0.0.1`
+  (add `-o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL` for
+  automation). No `mkqnximage --run/--getip`, no host->guest ping.
+- No `make` on the Windows host: `scripts/make-all.bat` is the build
+  driver (`all|deploy|test|clean`); the root `Makefile` delegates to it.
+
+## Build, run, test
+
+```bat
+scripts\make-all.bat all      & :: build everything into build\
+scripts\make-all.bat deploy   & :: build + copy binaries/scripts to /tmp on the guest
+scripts\make-all.bat test     & :: deploy + run the full guest suite (tests/run_all.sh)
+```
+
+Manual run (guest paths after deploy):
+
+```sh
+/tmp/tether-i2c --public /dev/i2c0 --backend-u 1 \
+    --backend-path /tmp/backend-i2c --attempt-ms 100 --deadline-ms 500 \
+    --policy failfast --log /tmp/incidents.log --init "0x10=0xAA,0x11=0xBB" &
+/tmp/bench-client /dev/i2c0 -n 1000 -r 100 -o /tmp/lat.csv
+sh /tmp/faultforge.sh hang   # or: kill | status
+```
+
+`tether-i2c --help` documents every option. The proxy spawns and
+supervises the backend itself; SIGTERM shuts both down cleanly.
+
+## Tests
+
+`tests/run_all.sh` runs, in order: `M2-SMOKE` (backend registers),
+`A1` (direct-vs-proxy byte identity incl. `isend`/`isendrecv`), `T-03`
+(hang during traffic), `T-04` (kill during traffic), `T-05` (replay
+read), `T-06` (failfast immediacy), `T-07` (writes never replayed),
+`T-01` (100 Hz reads + data identity), `T-11` (invalid input rejected),
+`T-14` (8 concurrent clients, hung backend), `STABILITY` (50 hang/kill
+cycles, leak check). Each prints `*-PASS`/`*-FAIL`. Results and measured
+numbers: `docs/day2-status.md`.
+
+## I2C sources used (honest category fit)
+
+No separate DDK package is installed on this machine. The backend is an
+`i2c_master_getfuncs` module built from `hw/i2c.h` plus the
+`libi2c-master.a` driver library shipped with SDP 8.0:
+
+- header: `C:\Users\User\qnx800\target\qnx\usr\include\hw\i2c.h`
+- library: `C:\Users\User\qnx800\target\qnx\x86_64\lib\libi2c-master.a`
+  (linked with `-li2c-master -lsecpol`)
+- reference: `DCMD_I2C_SEND` / `DCMD_I2C_SENDRECV` and
+  `i2c_send_t` (16 B) / `i2c_sendrecv_t` (20 B) from that header; the
+  framework registers `/dev/i2c%d` and accepts only `--u N` / `--b N`
+  (verified against the Day-1 spike transcripts).
+
+No local SDK text was found that identifies this library as part of the
+Driver Development Kit, so this project does not claim to be "built with
+the DDK".
+
+## Limitations
+
+- No physical I2C bus: the backend simulates registers in memory, and
+  hangs are injected with SIGSTOP, not real bus faults.
+- All timings are QEMU/TCG (emulated, noisy), not real-hardware numbers.
+- `CLOCK_MONOTONIC` resolution is 1 ms under this guest; sub-ms digits
+  come from `clock_gettime` deltas, not independent precision.
+- Recovery stalls (not client calls) if the backend wedges during the
+  respawn path-wait itself: client calls still fail fast within D+J, but
+  HEALTHY waits for the path. No heartbeat side-channel (out of scope).
+- Out of scope today: tetherctl, plots, STALE_OK/DEGRADED, hot
+  reconfiguration, priority inheritance, SPI/CAN/UART.
