@@ -46,6 +46,18 @@ Sequence diagram of one hang recovery and the supervisor state machine:
 - **faultforge.sh** (`scripts/`): `hang` (SIGSTOP), `kill` (SIGKILL),
   `status` for the backend in the guest.
 
+## Design finding
+
+`TimerTimeout` does not release a client blocked on a hung
+resource-manager backend: the unblock waits for the hung server's
+acknowledgement, so the timeout never fires (Day-1 S3: direct RM
+timeout FAILED, `spikes/s3_timeout/exp-bisect.log`, `exp-send.log`,
+`exp-unblock1.log`; raw-channel timeout works, `exp-raw.log`).
+Killing the backend does unblock stuck senders (`exp-death.log`:
+slay unblocks), so the product bounds every wait with a watchdog
+that SIGKILLs a backend whose attempt exceeds A — the kill unblocks
+forwards with ESRCH and the supervisor respawns.
+
 ## Measured bound (QEMU/TCG, not real hardware)
 
 Per-test worst single call in the final M5 run (`m5-test.log`):
@@ -64,6 +76,9 @@ Every measured call returned within the total budget **D = 500 ms**;
 worst observed overall is 146.9 ms (T-05: A + recovery + one retry).
 Test scripts assert against D+J with J = 500 ms kept only as internal
 tolerance for TCG scheduling variance; J is not part of the guarantee.
+Across the three Day-3 demo runs the same faults measured failfast
+worst 105.9-108.9 ms and replay worst 144.4-155.0 ms
+(`docs/day3-status.md`; TCG noise, identical structure).
 
 ## Error semantics
 
@@ -141,6 +156,37 @@ read), `T-06` (failfast immediacy), `T-07` (writes never replayed),
 cycles, leak check). Each prints `*-PASS`/`*-FAIL`. Results and measured
 numbers: `docs/day2-status.md`.
 
+## Test matrix
+
+| Test | Proves | Result | Evidence |
+|------|--------|--------|----------|
+| M2-SMOKE | backend registers + counter semantics | PASS | `tests/test-m2-smoke.sh`, `docs/day2-status.md` |
+| A1 | proxy byte-identical, incl. `isend`/`isendrecv` | PASS | `tests/test-a1.sh`, `docs/day2-status.md` |
+| T-03 | hang: bounded calls + respawn + incident | PASS | `tests/test-t03.sh`, `docs/day2-status.md` |
+| T-04 | kill: fast detection + recovery | PASS | `tests/test-t04.sh`, `docs/day2-status.md` |
+| T-05 | replay read: 0 visible errors | PASS | `tests/test-t05.sh`, `docs/day2-status.md` |
+| T-06 | failfast: immediate identifiable error | PASS | `tests/test-t06.sh`, `docs/day2-status.md` |
+| T-07 | faulted write fails, never replayed | PASS | `tests/test-t07.sh`, `docs/day2-status.md` |
+| T-01 | 100 Hz reads + direct/proxy identity | PASS | `tests/test-t01.sh`, `docs/day2-status.md` |
+| T-11 | invalid input rejected, proxy survives | PASS | `tests/test-t11.sh`, `docs/day2-status.md` |
+| T-14 | 8 concurrent clients on hung backend | PASS | `tests/test-t14.sh`, `docs/day2-status.md` |
+| STABILITY | 50 hang/kill cycles, no leaks | PASS | `tests/test-stability.sh`, `docs/day2-status.md` |
+| T8 | `tetherctl report` on a real log | PASS | `tests/test-t8.sh` (standalone), `docs/day3-status.md` |
+
+Results from the Day-2 M5 run and the Day-3 clean-clone re-run
+(`RUN_ALL-PASS` both); per-run numbers live in the status docs.
+
+## Validation before building
+
+Five spike experiments (S1-S5) ran on the real QNX 8.0 target before
+any product code: I2C stub/client shape, pathname interposition,
+timeout semantics, process lifecycle, thread-pool exhaustion
+(`docs/day1-findings.md`, `spikes/`). Each product mechanism traces
+to one: `_RESMGR_FLAG_BEFORE` shadowing to S2, watchdog + SIGKILL to
+S3/S4, the fixed pool to S5. The spikes also recorded what failed
+(direct RM timeout, `waitpid` tracking); the product routes around
+both.
+
 ## I2C sources used (honest category fit)
 
 No separate DDK package is installed on this machine. The backend is an
@@ -189,6 +235,26 @@ Proof it runs on QNX 8.0: the guest reports `QNX qnxvm 8.0.0
 ... x86pc x86_64` (`uname -a`, verified this session), `pidin`-based
 process checks run in T-03/T-04/T-05/T-14/STABILITY, and the stock QNX
 `isend`/`isendrecv` utilities run through the proxy in A1/T-01.
+
+The attach call (`src/tether-i2c/main.c:345-346`):
+
+```c
+id = resmgr_attach(dpp, &rattr, g_cfg.public_path, _FTYPE_ANY,
+                   _RESMGR_FLAG_BEFORE, &connect_funcs, &io_funcs, &attr);
+```
+
+Recovery renumbers the backend PID (demo log, via `tests/pidof.sh`
+over `pidin -p`; regenerate with `scripts\demo.bat`):
+
+```
+proxy pid=73871385 backend pid=73879579
+backend pid now=73990172 (respawned)
+```
+
+## Next steps
+
+Replacing the simulated registers with a real I2C driver on hardware
+(for example a Raspberry Pi 5) is future work.
 
 ## Limitations
 

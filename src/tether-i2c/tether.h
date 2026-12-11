@@ -64,7 +64,7 @@ typedef struct {
     const char *backend_path; /* backend-i2c binary to spawn (required) */
     long attempt_ms; /* A, per-attempt deadline, default 100 */
     long deadline_ms; /* D, total per-call budget, default 500 */
-    policy_t policy; /* default failfast (replay arrives in M4) */
+    policy_t policy; /* default failfast; replay re-forwards idempotent reads */
     const char *log_path; /* incident log file (truncated at startup) */
     const char *init_spec; /* reinit list "addr=val,..." (base-0 ints) */
 } tether_cfg_t;
