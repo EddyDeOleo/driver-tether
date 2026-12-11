@@ -39,7 +39,7 @@
 #define TETHER_MAX_PAYLOAD 2048u /* max single send/recv payload */
 #define TETHER_RCV_SIZE 8192u /* resmgr msg_max_size: 16 + MAX_NBYTES + room */
 
-/* M3 runtime sizes. Fixed pool (S5: pool never grew; a wedged backend
+/* Runtime sizes. Fixed pool (S5: pool never grew; a wedged backend
  * would exhaust a growing pool, so low = high = max). */
 #define TETHER_POOL_SIZE 8
 #define TETHER_NSLOT 64 /* in-flight table, well above pool size */

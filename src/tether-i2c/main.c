@@ -2,10 +2,11 @@
  *
  * Registers the public node with _RESMGR_FLAG_BEFORE and forwards
  * DCMD_I2C_SEND / DCMD_I2C_SENDRECV to the backend's private path.
- * M3 scope: fixed thread pool, in-flight watchdog (per-attempt deadline
+ * Design: fixed thread pool, in-flight watchdog (per-attempt deadline
  * A), supervisor thread (spawn/respawn/re-init on ESRCH or watchdog
  * trigger; no waitpid, see sup.c), incident log, clean SIGTERM shutdown.
- * Replay policy arrives in M4 (see TODO markers).
+ * Replay policy: idempotent reads (SENDRECV only) are re-forwarded once
+ * within D; writes are never replayed.
  *
  * RM skeleton: spikes/s2_rm (verified); 16B devctl reply header: Day 1 §4
  * as refined by the A1 diagnosis (see reply_i2c).
@@ -44,7 +45,7 @@ static void usage(const char *prog)
     printf("  --backend-path <path>  backend-i2c binary to spawn (required)\n");
     printf("  --attempt-ms A         per-attempt deadline ms (default 100)\n");
     printf("  --deadline-ms D        total per-call budget ms (default 500)\n");
-    printf("  --policy failfast|replay  behavior during recovery (default failfast; replay in M4)\n");
+    printf("  --policy failfast|replay  behavior during recovery (default failfast)\n");
     printf("  --log <file>           incident log file (truncated at startup)\n");
     printf("  --init <spec>          reinit list after respawn, e.g. \"0x10=0xAA,17=255\"\n");
     printf("  --help                 this text\n");
@@ -181,7 +182,7 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg,
     int rc;
 
     (void)ocb;
-    /* Replay policy (M4, SENDRECV only): an idempotent read that fails
+    /* Replay policy (SENDRECV only): an idempotent read that fails
      * with TE_TIMEOUT or TE_RECOVERING waits for HEALTHY within the
      * total budget D and is re-forwarded ONCE. WRITEs are never replayed.
      * Backend-caused failures only: EINVAL is never retried. */
