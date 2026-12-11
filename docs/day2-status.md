@@ -36,19 +36,36 @@ QEMU/TCG, not real hardware. Suite: `scripts\make-all.bat test`
   max 3.4 ms with 0 errors (pool not exhausted).
 - 50 hang/kill cycles: backend/proxy/fd counts unchanged, 0 tail errors.
 - `clock_getres(CLOCK_MONOTONIC)` = 1 ms (reported by bench-client).
-- J calibration: worst observed call 146.9 ms; budget D+J = 500+500 ms.
-  J=500 ms covers TCG scheduling variance with wide margin.
+- Budget: worst observed call 146.9 ms against D = 500 ms (3.4x margin).
+  Test scripts assert against D+J (J = 500 ms) as internal tolerance
+  for TCG scheduling variance.
 
-## How the bound holds (D+J, J=500 ms)
+## How the bound holds (D = 500 ms)
 
-- Healthy: ~ms. Hung attempt: A + kill/unblock (~110 ms measured).
+Every measured call returned within D; worst observed 146.9 ms
+(T-05, replay across a hang). Per-test worst case (final M5 run):
+
+| Test | Worst call |
+|------|-----------|
+| T-03 (hang) | 105.5 ms |
+| T-04 (kill) | 5.1 ms |
+| T-05 (replay) | 146.9 ms |
+| T-14 (8x concurrent, hung) | 113.2 ms |
+| T-01 (healthy) | 4.9 ms |
+| T-06 (failfast probe) | 1.4 ms |
+| T-07 (faulted write) | 104.9 ms |
+
+- Healthy: ~ms. Hung attempt: A + kill/unblock (~106 ms measured).
   Death mid-call: ESRCH in ms. Calls during recovery: failfast in ms
-  (failfast) or wait + one retry within D (replay; worst ~A +
-  recovery + retry).
-- Second fault during a replay stretches one call to at most ~D + A,
-  still inside D+J. A recovery that itself stalls (wedged backend
-  during respawn path-wait, known limitation) never blocks client
-  calls: they fail fast until HEALTHY returns.
+  (failfast) or wait + one retry within D (replay).
+- Analytical note: a second fault landing during a replay could
+  stretch one call toward ~D + A; this was not observed (every fault
+  injected in testing was single). A recovery that itself stalls
+  (wedged backend during respawn path-wait, known limitation) never
+  blocks client calls: they fail fast until HEALTHY returns.
+- J = 500 ms survives only as an internal test tolerance (scripts
+  assert against D+J) for TCG scheduling variance; it is not part
+  of the product guarantee.
 
 ## Deviations from the Day-2 prompt
 

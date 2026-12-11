@@ -1,9 +1,11 @@
 # DriverTether
 
 A supervisor for QNX I2C drivers. A proxy resource manager owns the public
-device name and forwards transactions to a backend driver. Every client
-call returns within a total budget **D** even if the backend hangs or dies,
-the backend is recovered without a reboot, and incidents are logged.
+device name and forwards transactions to a backend driver. In every
+measured run, each client call returned within the total budget
+**D = 500 ms** (worst observed 146.9 ms, QEMU/TCG) even when the backend
+hangs or dies; the backend is recovered without a reboot, and incidents
+are logged.
 
 Built for the QNX Global Hackathon 2026. Day 1 validated the risky
 assumptions with throwaway spikes (kept under `spikes/`); Day 2 built this
@@ -34,10 +36,44 @@ clients -> /dev/i2c0 (tether-i2c proxy, _RESMGR_FLAG_BEFORE) -> /dev/i2c1 (backe
 - **faultforge.sh** (`scripts/`): `hang` (SIGSTOP), `kill` (SIGKILL),
   `status` for the backend in the guest.
 
-Client-visible errors (all real `errno.h` constants): `ETIMEDOUT` (attempt
-or budget exceeded), `EAGAIN` (recovering, retry), `EIO` (backend failed),
-`EINVAL` (bad parameters). ESRCH from a forward is internal only ("backend
-gone") and never surfaces under a documented policy.
+## Measured bound (QEMU/TCG, not real hardware)
+
+Per-test worst single call in the final M5 run (`m5-test.log`):
+
+| Test | Worst call |
+|------|-----------|
+| T-03 (hang during traffic) | 105.5 ms |
+| T-04 (kill during traffic) | 5.1 ms |
+| T-05 (replay read across hang) | 146.9 ms |
+| T-14 (8 concurrent clients, hung backend) | 113.2 ms |
+| T-01 (100 Hz healthy reads) | 4.9 ms |
+| T-06 (failfast probe during recovery) | 1.4 ms |
+| T-07 (faulted write, never replayed) | 104.9 ms |
+
+Every measured call returned within the total budget **D = 500 ms**;
+worst observed overall is 146.9 ms (T-05: A + recovery + one retry).
+Test scripts assert against D+J with J = 500 ms kept only as internal
+tolerance for TCG scheduling variance; J is not part of the guarantee.
+
+## Error semantics
+
+All client-visible errors are real `errno.h` constants
+(`src/tether-i2c/main.c`, `TE_*` in `src/tether-i2c/tether.h`):
+
+| Situation | Client sees | Notes |
+|-----------|-------------|-------|
+| Backend hung, call in flight (failfast) | `EAGAIN` (11) | Call was blocked in the per-call open; incident `ATTEMPT_TIMEOUT` |
+| Backend died mid-`devctl` | `ETIMEDOUT` (260) | ESRCH from the forward; incident `BACKEND_DEATH` |
+| Call arriving during recovery (failfast) | `EAGAIN` (11) | Retry; returns in ~ms |
+| Replay: HEALTHY not back within D | `ETIMEDOUT` (260) | Not observed; every replay in testing succeeded |
+| Stopping / slot table full | `EIO` (5) | Not observed in tests |
+| Invalid lengths, pointers, slave address | `EINVAL` (22) | Never retried (T-11) |
+| Unknown `devctl` command | `ENOTTY` (25) | Rejected by the resmgr framework default handler (T-11) |
+
+Known quirk: a call blocked in `open()` when the kill lands reports
+`EAGAIN` rather than `ETIMEDOUT`, while the incident log still records
+`ATTEMPT_TIMEOUT`. `ESRCH` from a forward is internal only ("backend
+gone") and never surfaces to clients.
 
 ## Exact environment
 
