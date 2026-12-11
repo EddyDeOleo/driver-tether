@@ -42,7 +42,7 @@ Sequence diagram of one hang recovery and the supervisor state machine:
 kills at A, ESRCH unblocks the forward, respawn + private-path wait +
 `--init` replay restore HEALTHY, then the failfast (bounded error) or
 replay (retry within D) outcome. Timestamps A=100 ms, D=500 ms;
-recovery 40-94 ms across logs.*
+recovery 40-126 ms across logs (`docs/day6-status.md`).*
 
 - **Proxy** (`src/tether-i2c/`): fixed-size thread pool, per-attempt
   watchdog (deadline **A**, default 100 ms) over an in-flight table, and a
@@ -105,7 +105,7 @@ only its failfast phase); errors 3-7 per failfast run
 ![Comparison card: without DriverTether the direct client stayed blocked 8.09-8.37 s; with failfast worst 105.9-135.5 ms; with replay worst 144.4-231.9 ms and 0 errors.](docs/img/comparison-card.svg)
 
 *Same fault, three stories: a direct client stayed blocked for the full
-8 s hold (8.09-8.37 s call across 3 runs); failfast bounded every call
+8 s hold (8.09-8.37 s call across 6 runs); failfast bounded every call
 (worst 105.9-135.5 ms, 3-7 EAGAIN errors); replay showed 0 errors
 (worst 144.4-231.9 ms). Ranges across all committed demo runs (6
 failfast, 5 replay); see `docs/day6-status.md`.*

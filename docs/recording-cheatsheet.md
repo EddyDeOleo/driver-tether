@@ -52,7 +52,7 @@ direct: SUMMARY n=1000 errors=0 ... max=8221456171   <-- one call ate the whole 
 
 Narration line: *"one call ate the whole 8 s hold"* — the direct
 client blocked for as long as the backend was stopped (8.22 s this
-run; 8.09-8.37 s across 3 runs, 8 s hold each), then completed with
+run; 8.09-8.37 s across 6 runs, 8 s hold each), then completed with
 rc=0. Nothing restarted (same PID before/after).
 
 ### Phase 2 WITH, failfast (0:28-1:17, ~49 s)
