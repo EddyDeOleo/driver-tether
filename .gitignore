@@ -11,6 +11,8 @@
 !spikes/**/*.log
 # Bench evidence logs (incident logs) ARE kept in git:
 !bench/data/*.log
+# Codelab verification logs ARE kept in git:
+!docs/codelab/logs/*.log
 *.out
 *.pid
 
