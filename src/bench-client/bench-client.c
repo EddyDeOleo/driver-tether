@@ -39,7 +39,7 @@ static int cmp_ll(const void *a, const void *b)
 static void usage(const char *prog)
 {
     fprintf(stderr, "usage: %s <device> [-n N] [-r Hz] [-m read|write] "
-            "[-o csv] [-s slave]\n", prog);
+            "[-o csv] [-s slave] [-W val]\n", prog);
 }
 
 int main(int argc, char *argv[])
@@ -50,6 +50,7 @@ int main(int argc, char *argv[])
     long n = 1000;
     long hz = 100;
     long slave = 0x50;
+    long wval = -1; /* fixed write byte; default iter&0xFF */
     int fd, i, is_write;
     long long *el = NULL;
     long errors = 0;
@@ -70,12 +71,15 @@ int main(int argc, char *argv[])
             csv_path = argv[++arg];
         } else if (strcmp(argv[arg], "-s") == 0 && arg + 1 < argc) {
             slave = strtol(argv[++arg], NULL, 0);
+        } else if (strcmp(argv[arg], "-W") == 0 && arg + 1 < argc) {
+            wval = strtol(argv[++arg], NULL, 0);
         } else {
             usage(argv[0]);
             return 2;
         }
     }
     if (path == NULL || n < 1 || hz < 1 || slave < 0 || slave > 0x7F ||
+        wval < -1 || wval > 0xFF ||
         (strcmp(mode, "read") != 0 && strcmp(mode, "write") != 0)) {
         usage(argv[0]);
         return 2;
@@ -127,7 +131,8 @@ int main(int argc, char *argv[])
             h->len = 2;
             h->stop = 1;
             buf[sizeof(*h)] = 0x20;
-            buf[sizeof(*h) + 1] = (unsigned char)(i & 0xFF);
+            buf[sizeof(*h) + 1] = (wval >= 0) ? (unsigned char)wval :
+                                  (unsigned char)(i & 0xFF);
             rc = devctl(fd, DCMD_I2C_SEND, buf, sizeof(buf), NULL);
         } else {
             unsigned char buf[sizeof(i2c_sendrecv_t) + 2];

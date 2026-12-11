@@ -18,6 +18,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <sys/iofunc.h>
@@ -104,10 +105,6 @@ static int parse_args(int argc, char *argv[])
         fprintf(stderr, "tether-i2c: --backend-path is required\n");
         return -1;
     }
-    if (g_cfg.policy == POLICY_REPLAY) {
-        fprintf(stderr, "tether-i2c: note: replay arrives in M4; "
-                "failfast is enforced until then\n");
-    }
     return 0;
 }
 
@@ -184,9 +181,10 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg,
     int rc;
 
     (void)ocb;
-    /* TODO(M4): replay policy for idempotent reads (SENDRECV) that fail
-     * with TE_TIMEOUT/TE_RECOVERING: wait for HEALTHY within D, re-forward
-     * once. Until then every failed attempt fails fast below. */
+    /* Replay policy (M4, SENDRECV only): an idempotent read that fails
+     * with TE_TIMEOUT or TE_RECOVERING waits for HEALTHY within the
+     * total budget D and is re-forwarded ONCE. WRITEs are never replayed.
+     * Backend-caused failures only: EINVAL is never retried. */
     if (msg->i.dcmd == DCMD_I2C_SEND) {
         /* Save/restore: the backend's in-place reply must not leak into
          * the echoed request header (see A1 diagnosis). */
@@ -222,29 +220,62 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg,
     if (msg->i.dcmd == DCMD_I2C_SENDRECV) {
         unsigned char hdr[sizeof(i2c_sendrecv_t)];
         size_t rlen;
-        int slot, befd;
+        long long t0 = tether_now_ns();
+        int attempt;
         if (nbytes < sizeof(hdr) || nbytes > TETHER_MAX_NBYTES) {
             return EINVAL;
         }
-        slot = slot_acquire(&g_rt, msg->i.dcmd);
-        if (slot < 0) {
-            return err_for_slot(slot);
-        }
         memcpy(hdr, data, sizeof(hdr));
         rlen = ((const i2c_sendrecv_t *)hdr)->recv_len;
-        befd = attempt_open(&g_rt);
-        if (befd < 0) {
-            slot_release(&g_rt, slot);
-            return -befd;
+        rc = TE_TIMEOUT;
+        for (attempt = 0; attempt < 2; attempt++) {
+            int slot = slot_acquire(&g_rt, msg->i.dcmd);
+            if (slot < 0) {
+                rc = err_for_slot(slot);
+            } else {
+                int befd = attempt_open(&g_rt);
+                if (befd < 0) {
+                    rc = -befd;
+                } else {
+                    rc = fwd_sendrecv(befd, data, nbytes);
+                    close(befd);
+                    if (rc == ESRCH) {
+                        sup_note_backend_gone(&g_rt);
+                        rc = TE_TIMEOUT;
+                    }
+                }
+                slot_release(&g_rt, slot);
+            }
+            if (rc == EOK) {
+                break;
+            }
+            if (attempt == 0 && g_cfg.policy == POLICY_REPLAY &&
+                (rc == TE_TIMEOUT || rc == TE_RECOVERING)) {
+                /* The slot is released (no watchdog pressure during the
+                 * policy wait); restore the request header before the
+                 * second attempt and bound the wait by the budget D. */
+                long long dl_ns = t0 + g_cfg.deadline_ms * 1000000LL;
+                struct timespec dl;
+                int healthy;
+                memcpy(data, hdr, sizeof(hdr));
+                dl.tv_sec = (time_t)(dl_ns / 1000000000LL);
+                dl.tv_nsec = (long)(dl_ns % 1000000000LL);
+                pthread_mutex_lock(&g_rt.mtx);
+                while (g_rt.state != ST_HEALTHY && !g_rt.stop &&
+                       tether_now_ns() < dl_ns) {
+                    pthread_cond_timedwait(&g_rt.cond, &g_rt.mtx, &dl);
+                }
+                healthy = (g_rt.state == ST_HEALTHY && !g_rt.stop);
+                pthread_mutex_unlock(&g_rt.mtx);
+                if (!healthy) {
+                    rc = TE_TIMEOUT;
+                    break;
+                }
+                continue;
+            }
+            break;
         }
-        rc = fwd_sendrecv(befd, data, nbytes);
-        close(befd);
-        slot_release(&g_rt, slot);
-        if (rc == ESRCH) {
-            sup_note_backend_gone(&g_rt);
-            return TE_TIMEOUT;
-        }
-        if (rc != 0) {
+        if (rc != EOK) {
             return rc;
         }
         memcpy(data, hdr, sizeof(hdr));

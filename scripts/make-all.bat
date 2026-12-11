@@ -68,6 +68,12 @@ call scripts\deploy.bat tests\test-t03.sh /tmp
 if errorlevel 1 exit /b 1
 call scripts\deploy.bat tests\test-t04.sh /tmp
 if errorlevel 1 exit /b 1
+call scripts\deploy.bat tests\test-t05.sh /tmp
+if errorlevel 1 exit /b 1
+call scripts\deploy.bat tests\test-t06.sh /tmp
+if errorlevel 1 exit /b 1
+call scripts\deploy.bat tests\test-t07.sh /tmp
+if errorlevel 1 exit /b 1
 echo [deploy] OK
 exit /b 0
 :test
