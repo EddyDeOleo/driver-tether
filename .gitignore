@@ -7,6 +7,7 @@
 /output/
 /build/
 *.log
+docs/codelab/build-cl/
 # Spike evidence logs ARE kept in git:
 !spikes/**/*.log
 # Bench evidence logs (incident logs) ARE kept in git:

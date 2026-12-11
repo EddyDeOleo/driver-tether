@@ -11,6 +11,15 @@ Built for the QNX Global Hackathon 2026. Day 1 validated the risky
 assumptions with throwaway spikes (kept under `spikes/`); Day 2 built this
 core. See `docs/day1-findings.md` and `docs/day2-status.md`.
 
+## Codelab (45-60 minutes, hands-on)
+
+New to QNX resource managers? Start here:
+**[Keep your app alive when a QNX driver hangs: interpose, bound,
+recover](docs/codelab/README.md)** — build a minimal resource manager,
+interpose it over another by name, watch a `TimerTimeout` fail to rescue
+a blocked client, and bound the wait by killing and respawning the
+server. Every step runs on the real QNX 8.0 target with one command.
+
 Why QNX: drivers here are ordinary user-space processes, so a supervisor
 can hold a hung driver to a deadline by killing and respawning it without
 a reboot; the proxy takes over the public device name through pathname
