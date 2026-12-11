@@ -21,8 +21,8 @@ if not exist "%BUILD_DIR%" mkdir "%BUILD_DIR%"
 echo [all] tether-i2c
 call scripts\build.bat src\tether-i2c\main.c "%BUILD_DIR%\tether-i2c" src\tether-i2c\fwd.c
 if errorlevel 1 exit /b 1
-echo [all] stub backend (spike source; M2 replaces with backend-i2c)
-call scripts\build.bat spikes\s1_i2c\stub-i2c.c "%BUILD_DIR%\stub-i2c" -li2c-master -lsecpol
+echo [all] backend-i2c
+call scripts\build.bat src\backend-i2c\backend-i2c.c "%BUILD_DIR%\backend-i2c" -li2c-master -lsecpol
 if errorlevel 1 exit /b 1
 echo [all] a1_client
 call scripts\build.bat tests\a1_client.c "%BUILD_DIR%\a1_client"
@@ -41,7 +41,7 @@ ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o User
 if not defined ISEND_DIR set "ISEND_DIR=C:\Users\User\qnx800\target\qnx\x86_64\bin"
 call scripts\deploy.bat "%BUILD_DIR%\tether-i2c" /tmp
 if errorlevel 1 exit /b 1
-call scripts\deploy.bat "%BUILD_DIR%\stub-i2c" /tmp
+call scripts\deploy.bat "%BUILD_DIR%\backend-i2c" /tmp
 if errorlevel 1 exit /b 1
 call scripts\deploy.bat "%BUILD_DIR%\a1_client" /tmp
 if errorlevel 1 exit /b 1
@@ -55,6 +55,8 @@ call scripts\deploy.bat tests\cleanup.sh /tmp
 if errorlevel 1 exit /b 1
 call scripts\deploy.bat tests\test-a1.sh /tmp
 if errorlevel 1 exit /b 1
+call scripts\deploy.bat tests\test-m2-smoke.sh /tmp
+if errorlevel 1 exit /b 1
 echo [deploy] OK
 exit /b 0
 :test
@@ -64,7 +66,7 @@ if not defined QNXVM_SSH_HOST set "QNXVM_SSH_HOST=127.0.0.1"
 if not defined QNXVM_SSH_PORT set "QNXVM_SSH_PORT=2222"
 if not defined QNXVM_SSH_USER set "QNXVM_SSH_USER=root"
 if not defined QNXVM_SSH_KEY set "QNXVM_SSH_KEY=C:\Users\User\.ssh\id_ed25519"
-ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "chmod +x /tmp/tether-i2c /tmp/stub-i2c /tmp/a1_client /tmp/isend /tmp/isendrecv; sh /tmp/run_all.sh"
+ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "chmod +x /tmp/tether-i2c /tmp/backend-i2c /tmp/a1_client /tmp/isend /tmp/isendrecv; sh /tmp/run_all.sh"
 exit /b %ERRORLEVEL%
 :clean
 if not defined BUILD_DIR set "BUILD_DIR=build"
