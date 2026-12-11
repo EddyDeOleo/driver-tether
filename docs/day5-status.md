@@ -15,6 +15,13 @@ exception: none — no code changed at all today).
 
 ## Sources for every number shown
 
+> Day-6 revision note: the ranges below are the Day-5 values. Day 6
+> recommitted the evidence (`bench/data/demo-run4-*`,
+> `bench/data/demo-verify.log`) and recomputed every range; current
+> figures are failfast worst 105.9-135.5 ms (6 runs), replay worst
+> 144.4-231.9 ms (5 runs), 3-7 failfast errors/run, recovery 40-126
+> ms, blocked 8.09-8.37 s. See `docs/day6-status.md`.
+
 - Failfast worst 105.9-108.9 ms, replay worst 144.4-155.0 ms:
   `docs/day3-status.md` demo table (runs 1-3), CSVs
   `bench/data/demo-{failfast,replay}.csv`.
@@ -53,6 +60,10 @@ exception: none — no code changed at all today).
 - One uncommitted scratch log (`demo-verify.log`, gitignored) showed
   a 125 ms recovery under heavy host load; committed logs span
   40-94 ms. Reported here, excluded from the range with reason.
+  (Day-6 update: that log is now committed as
+  `bench/data/demo-verify.log`, so the exclusion reason no longer
+  holds and its values — 135.5 ms failfast worst, 7 errors, 125 ms
+  recovery, 8.37 s blocked — enter the Day-6 ranges.)
 - Timeline note extends the prescribed sentence with the 64/73 ms
   sightings so no committed value is hidden; README caption carries
   the full breakdown.

@@ -69,7 +69,7 @@
   <!-- Step 7: healthy -->
   <rect x="1340" y="628" width="260" height="52" fill="#e9f7ec" stroke="#1a5c2a" stroke-width="3"/>
   <text x="1470" y="661" text-anchor="middle" font-size="21" fill="#111111">7 HEALTHY, new PID</text>
-  <text x="1470" y="706" text-anchor="middle" font-size="20" fill="#333333">recovery 40-94 ms (log)</text>
+  <text x="1470" y="706" text-anchor="middle" font-size="20" fill="#333333">recovery 40-126 ms (log)</text>
   <!-- Step 8: incident + tetherctl -->
   <rect x="660" y="700" width="380" height="48" fill="#ffffff" stroke="#555555" stroke-width="3"/>
   <text x="850" y="731" text-anchor="middle" font-size="21" fill="#111111">8 incident ring -&gt; --log file</text>
@@ -80,15 +80,15 @@
   <!-- Outcomes -->
   <rect x="40" y="790" width="920" height="150" fill="#eef3fa" stroke="#1a3a5c" stroke-width="3"/>
   <text x="500" y="824" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">FAILFAST: bounded error</text>
-  <text x="500" y="856" text-anchor="middle" font-size="21" fill="#111111">3-4 calls fail with EAGAIN during recovery</text>
-  <text x="500" y="886" text-anchor="middle" font-size="21" fill="#111111">worst call 105.9-108.9 ms (3 demo runs)</text>
+  <text x="500" y="856" text-anchor="middle" font-size="21" fill="#111111">3-7 calls fail with EAGAIN during recovery</text>
+  <text x="500" y="886" text-anchor="middle" font-size="21" fill="#111111">worst call 105.9-135.5 ms (6 demo runs)</text>
   <text x="500" y="916" text-anchor="middle" font-size="21" fill="#111111">whole call bounded by D = 500 ms</text>
   <rect x="980" y="790" width="900" height="150" fill="#e9f7ec" stroke="#1a5c2a" stroke-width="3"/>
   <text x="1430" y="824" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">REPLAY: read retried within D</text>
   <text x="1430" y="856" text-anchor="middle" font-size="21" fill="#111111">0 client-visible errors (idempotent reads)</text>
-  <text x="1430" y="886" text-anchor="middle" font-size="21" fill="#111111">worst call 144.4-155.0 ms (3 demo runs)</text>
+  <text x="1430" y="886" text-anchor="middle" font-size="21" fill="#111111">worst call 144.4-231.9 ms (5 demo runs)</text>
   <text x="1430" y="916" text-anchor="middle" font-size="21" fill="#111111">SEND writes are never replayed</text>
 
-  <text x="960" y="992" text-anchor="middle" font-size="20" fill="#333333">Sources: src/tether-i2c (main/fwd/sup/watch), docs/day3-status.md demo table, bench/data CSVs. Recovery 40-94 ms: tests 40-64, demos 40-50, T8 73, timeline run 94.</text>
+  <text x="960" y="992" text-anchor="middle" font-size="20" fill="#333333">Sources: src/tether-i2c (main/fwd/sup/watch), day3/day6-status demo tables, bench/data CSVs. Recovery 40-126 ms: tests 40-64, demos 40-50, T8 73, timeline 94, run4 108/115, verify 125, suite 126.</text>
   <text x="960" y="1024" text-anchor="middle" font-size="20" fill="#333333">QNX 8.0 x86_64 - QEMU 11.1.0 TCG, not real hardware. D = total per-call budget 500 ms; A = per-attempt 100 ms.</text>
 </svg>

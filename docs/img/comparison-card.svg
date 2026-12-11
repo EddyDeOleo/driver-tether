@@ -10,12 +10,12 @@
   <text x="332" y="290" text-anchor="middle" font-size="23" fill="#111111">Blocked as long as the backend</text>
   <text x="332" y="322" text-anchor="middle" font-size="23" fill="#111111">stays stopped (not an inherent</text>
   <text x="332" y="354" text-anchor="middle" font-size="23" fill="#111111">latency number)</text>
-  <text x="332" y="440" text-anchor="middle" font-size="23" fill="#111111">Held 8 s in this test; blocked</text>
-  <text x="332" y="472" text-anchor="middle" font-size="23" fill="#111111">call lasted 8.09 s, then rc=0</text>
+  <text x="332" y="440" text-anchor="middle" font-size="23" fill="#111111">Held 8 s in each test; blocked</text>
+  <text x="332" y="472" text-anchor="middle" font-size="23" fill="#111111">call lasted 8.09-8.37 s, then rc=0</text>
   <text x="332" y="558" text-anchor="middle" font-size="23" fill="#111111">Same backend PID before/after;</text>
   <text x="332" y="590" text-anchor="middle" font-size="23" fill="#111111">nothing restarted, no log</text>
-  <text x="332" y="700" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/baseline.md,</text>
-  <text x="332" y="728" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/data/baseline-blocked.csv</text>
+  <text x="332" y="700" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/baseline.md, demo-verify.log,</text>
+  <text x="332" y="728" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">baseline-blocked + run4-direct CSVs</text>
   <rect x="36" y="920" width="592" height="120" fill="#7a0000"/>
   <text x="332" y="966" text-anchor="middle" font-size="20" fill="#ffffff">QNX 8.0 x86_64 - QEMU 11.1.0 TCG,</text>
   <text x="332" y="994" text-anchor="middle" font-size="20" fill="#ffffff">not real hardware</text>
@@ -25,14 +25,14 @@
   <rect x="664" y="110" width="592" height="100" fill="#1a3a5c"/>
   <text x="960" y="150" text-anchor="middle" font-size="26" font-weight="bold" fill="#ffffff">With DriverTether, failfast</text>
   <text x="960" y="182" text-anchor="middle" font-size="22" fill="#ffffff">bounded error, budget D = 500 ms</text>
-  <text x="960" y="290" text-anchor="middle" font-size="23" fill="#111111">Worst call 105.9-108.9 ms</text>
-  <text x="960" y="322" text-anchor="middle" font-size="23" fill="#111111">across 3 demo runs</text>
-  <text x="960" y="440" text-anchor="middle" font-size="23" fill="#111111">3-4 bounded client-visible</text>
+  <text x="960" y="290" text-anchor="middle" font-size="23" fill="#111111">Worst call 105.9-135.5 ms</text>
+  <text x="960" y="322" text-anchor="middle" font-size="23" fill="#111111">across 6 demo runs</text>
+  <text x="960" y="440" text-anchor="middle" font-size="23" fill="#111111">3-7 bounded client-visible</text>
   <text x="960" y="472" text-anchor="middle" font-size="23" fill="#111111">errors (EAGAIN) per run</text>
   <text x="960" y="558" text-anchor="middle" font-size="23" fill="#111111">New backend PID after each</text>
   <text x="960" y="590" text-anchor="middle" font-size="23" fill="#111111">fault; incident logged</text>
-  <text x="960" y="700" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">docs/day3-status.md demo table,</text>
-  <text x="960" y="728" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/data/demo-*.csv</text>
+  <text x="960" y="700" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">day3-status + day6-status tables,</text>
+  <text x="960" y="728" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/data CSVs</text>
   <rect x="664" y="920" width="592" height="120" fill="#1a3a5c"/>
   <text x="960" y="966" text-anchor="middle" font-size="20" fill="#ffffff">QNX 8.0 x86_64 - QEMU 11.1.0 TCG,</text>
   <text x="960" y="994" text-anchor="middle" font-size="20" fill="#ffffff">not real hardware</text>
@@ -42,14 +42,14 @@
   <rect x="1292" y="110" width="592" height="100" fill="#1a5c2a"/>
   <text x="1588" y="150" text-anchor="middle" font-size="26" font-weight="bold" fill="#ffffff">With DriverTether, replay</text>
   <text x="1588" y="182" text-anchor="middle" font-size="22" fill="#ffffff">reads retried once within D</text>
-  <text x="1588" y="290" text-anchor="middle" font-size="23" fill="#111111">Worst call 144.4-155.0 ms</text>
-  <text x="1588" y="322" text-anchor="middle" font-size="23" fill="#111111">across 3 demo runs</text>
+  <text x="1588" y="290" text-anchor="middle" font-size="23" fill="#111111">Worst call 144.4-231.9 ms</text>
+  <text x="1588" y="322" text-anchor="middle" font-size="23" fill="#111111">across 5 demo runs</text>
   <text x="1588" y="440" text-anchor="middle" font-size="23" fill="#111111">0 client-visible errors;</text>
   <text x="1588" y="472" text-anchor="middle" font-size="23" fill="#111111">SEND writes never replayed</text>
   <text x="1588" y="558" text-anchor="middle" font-size="23" fill="#111111">New backend PID after each</text>
   <text x="1588" y="590" text-anchor="middle" font-size="23" fill="#111111">fault; incident logged</text>
-  <text x="1588" y="700" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">docs/day3-status.md demo table,</text>
-  <text x="1588" y="728" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/data/demo-*.csv</text>
+  <text x="1588" y="700" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">day3-status + day6-status tables,</text>
+  <text x="1588" y="728" text-anchor="middle" font-size="20" font-style="italic" fill="#333333">bench/data CSVs</text>
   <rect x="1292" y="920" width="592" height="120" fill="#1a5c2a"/>
   <text x="1588" y="966" text-anchor="middle" font-size="20" fill="#ffffff">QNX 8.0 x86_64 - QEMU 11.1.0 TCG,</text>
   <text x="1588" y="994" text-anchor="middle" font-size="20" fill="#ffffff">not real hardware</text>

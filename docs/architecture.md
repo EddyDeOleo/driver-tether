@@ -57,12 +57,12 @@ sequenceDiagram
     B-->>P: stuck forward unblocks with ESRCH
     S->>B: respawn (posix_spawn)
     S->>S: wait private path + --init replay
-    S->>P: HEALTHY, incident logged (recovery 40-94 ms)
+    S->>P: HEALTHY, incident logged (recovery 40-126 ms)
     alt failfast
-        P-->>C: EAGAIN / ETIMEDOUT, bounded (~106 ms)
+        P-->>C: EAGAIN / ETIMEDOUT, bounded (105.9-135.5 ms)
     else replay, SENDRECV only
         P->>B: re-forward once within D
-        P-->>C: success, 0 visible errors (~147 ms)
+        P-->>C: success, 0 visible errors (144.4-231.9 ms)
     end
     Note over P,C: SEND writes are never replayed
 ```
@@ -70,9 +70,13 @@ sequenceDiagram
 Sources: `src/tether-i2c/{main.c:io_devctl,fwd.c,watch.c:watch_thread,
 sup.c:do_recovery}`. Numbers (QEMU/TCG, not real hardware): A = 100 ms
 (config); T-03 worst 105.5 ms; T-05 worst 146.9 ms, 0 errors;
-recovery 40-94 ms across logs: tests 40-64 (`m5-test.log`), demos
-40-50 (`docs/day3-status.md`), T8 73 ms, timeline run 94 ms
-(`bench/data/timeline-ff.log`).
+failfast worst 105.9-135.5 ms over 6 demo runs; replay worst
+144.4-231.9 ms over 5 demo runs; recovery 40-126 ms across logs:
+tests 40-64, demos A-C 40-50 (`docs/day3-status.md`), T8 73 ms,
+timeline run 94 ms (`bench/data/timeline-ff.log`), run 4 108/115 ms
+(`bench/data/demo-run4-*.log`), verify run 125/42 ms
+(`bench/data/demo-verify.log`), Day-4 suite re-run 1 up to 126 ms
+(`docs/day4-status.md`). Full provenance: `docs/day6-status.md`.
 
 ### c. Supervisor state machine
 

@@ -100,8 +100,7 @@ def main():
     ax.legend(loc="upper right", fontsize=10)
     fig.text(0.5, 0.01, "Not in stored data (not drawn): fault-injection "
              "instant; respawn-done / init-done split. Recovery 94 ms is "
-             "this run; other logs show ~40-50 ms typically (64/73 ms "
-             "seen under load, TCG variance).",
+             "this run; range over logs is 40-126 ms (day6-status.md).",
              ha="center", fontsize=10, style="italic")
     fig.tight_layout()
     os.makedirs(PLOTS, exist_ok=True)

@@ -3,7 +3,7 @@
 A supervisor for QNX I2C drivers. A proxy resource manager owns the public
 device name and forwards transactions to a backend driver. In every
 measured run, each client call returned within the total budget
-**D = 500 ms** (worst observed 146.9 ms, QEMU/TCG) even when the backend
+**D = 500 ms** (worst observed 231.9 ms, QEMU/TCG) even when the backend
 hangs or dies; the backend is recovered without a reboot, and incidents
 are logged.
 
@@ -90,32 +90,36 @@ Per-test worst single call in the final M5 run (`m5-test.log`):
 | T-07 (faulted write, never replayed) | 104.9 ms |
 
 Every measured call returned within the total budget **D = 500 ms**;
-worst observed overall is 146.9 ms (T-05: A + recovery + one retry).
-Test scripts assert against D+J with J = 500 ms kept only as internal
-tolerance for TCG scheduling variance; J is not part of the guarantee.
-Across the three Day-3 demo runs the same faults measured failfast
-worst 105.9-108.9 ms and replay worst 144.4-155.0 ms
-(`docs/day3-status.md`; TCG noise, identical structure).
+worst observed overall is 231.9 ms (run-4 replay: A + slow recovery +
+one retry, QEMU/TCG). Test scripts assert against D+J with J = 500 ms
+kept only as internal tolerance for TCG scheduling variance; J is not
+part of the guarantee.
+Across six demo runs (three Day-3 runs, timeline run, verify run,
+run 4) the same faults measured failfast worst 105.9-135.5 ms and
+replay worst 144.4-231.9 ms over five runs (the timeline run saved
+only its failfast phase); errors 3-7 per failfast run
+(`docs/day6-status.md` provenance table; TCG noise).
 
 ## Results in pictures
 
-![Comparison card: without DriverTether the direct client stayed blocked 8.09 s; with failfast worst 105.9-108.9 ms; with replay worst 144.4-155.0 ms and 0 errors.](docs/img/comparison-card.svg)
+![Comparison card: without DriverTether the direct client stayed blocked 8.09-8.37 s; with failfast worst 105.9-135.5 ms; with replay worst 144.4-231.9 ms and 0 errors.](docs/img/comparison-card.svg)
 
 *Same fault, three stories: a direct client stayed blocked for the full
-8 s hold (8.09 s call); failfast bounded every call (worst 105.9-108.9
-ms, 3-4 EAGAIN errors); replay showed 0 errors (worst 144.4-155.0 ms).
-Ranges across the three Day-3 demo runs.*
+8 s hold (8.09-8.37 s call across 3 runs); failfast bounded every call
+(worst 105.9-135.5 ms, 3-7 EAGAIN errors); replay showed 0 errors
+(worst 144.4-231.9 ms). Ranges across all committed demo runs (6
+failfast, 5 replay); see `docs/day6-status.md`.*
 
 ![Failfast hang run: full latency trace plus fault zoom, 3 EAGAIN errors, worst 108.9 ms.](bench/plots/latency-failfast.png)
 
 *Failfast hang run (this run: worst 108.9 ms, 3 errors; range across
-runs 105.9-108.9 ms). Zoom: fault window ±300 ms, worst call annotated.*
+6 runs 105.9-135.5 ms). Zoom: fault window ±300 ms, worst call annotated.*
 
 ![Replay hang run: full latency trace plus fault zoom, 0 errors, worst 144.4 ms.](bench/plots/latency-replay.png)
 
-*Replay hang run (this run: worst 144.4 ms, 0 errors; range across runs
-144.4-155.0 ms). Same style as above; no fault-injection timestamp is
-stored, so the window is defined as "first call > 20 ms".*
+*Replay hang run (this run: worst 144.4 ms, 0 errors; range across
+5 runs 144.4-231.9 ms). Same style as above; no fault-injection
+timestamp is stored, so the window is defined as "first call > 20 ms".*
 
 ![Side-by-side failfast vs replay latency comparison.](bench/plots/compare-failfast-replay.png)
 
@@ -125,8 +129,9 @@ stored, so the window is defined as "first call > 20 ms".*
 
 *Single-fault timeline: watchdog kill at incident t=24082236 ms,
 HEALTHY 94 ms later (that recovery time is this run;
-`bench/data/timeline-ff.log` — other logs show ~40-50 ms typically,
-64/73 ms seen under load). Only logged timestamps are drawn.*
+`bench/data/timeline-ff.log` — recovery ranges 40-126 ms across all
+committed logs, see `docs/day6-status.md`). Only logged timestamps
+are drawn.*
 
 ## What we measured and what we do NOT claim
 
