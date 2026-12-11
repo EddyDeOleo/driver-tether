@@ -11,10 +11,32 @@ Built for the QNX Global Hackathon 2026. Day 1 validated the risky
 assumptions with throwaway spikes (kept under `spikes/`); Day 2 built this
 core. See `docs/day1-findings.md` and `docs/day2-status.md`.
 
+Why QNX: drivers here are ordinary user-space processes, so a supervisor
+can hold a hung driver to a deadline by killing and respawning it without
+a reboot; the proxy takes over the public device name through pathname
+interposition (`resmgr_attach` with `_RESMGR_FLAG_BEFORE`); and client
+calls are message passing, which gives the clean failure semantics the
+proxy relies on (a dead server unblocks senders with ESRCH). Similar
+supervision could be built elsewhere with enough plumbing; on QNX these
+are the native primitives, so the design is small.
+
 ## How it works
 
 ```
-clients -> /dev/i2c0 (tether-i2c proxy, _RESMGR_FLAG_BEFORE) -> /dev/i2c1 (backend-i2c)
+                        +---------------- tether-i2c ------------------+
+                        | public /dev/i2c0 (_RESMGR_FLAG_BEFORE)      |
+clients --devctl-->     | fixed pool(8): validate -> open be -> fwd   |
+  (bench-client,        | watchdog thread: attempt > A -> SIGKILL be   |
+   isend/isendrecv)     | supervisor: respawn -> path wait -> --init  |
+                        | incident ring(256) -> --log                 |
+                        +------------------+--------------------------+
+                                           | per-call devctl to private path
+                                           v
+                                     /dev/i2c1 (backend-i2c,
+                                      i2c_master_getfuncs module,
+                                      256 simulated registers)
+
+faults in from scripts/faultforge.sh (slay -h/-9); SIGTERM stops both.
 ```
 
 - **Proxy** (`src/tether-i2c/`): fixed-size thread pool, per-attempt
@@ -145,19 +167,70 @@ No separate DDK package is installed on this machine. The backend is an
   framework registers `/dev/i2c%d` and accepts only `--u N` / `--b N`
   (verified against the Day-1 spike transcripts).
 
-No local SDK text was found that identifies this library as part of the
-Driver Development Kit, so this project does not claim to be "built with
-the DDK".
+QNX does publish an "Inter-integrated circuit (I2C) DDK" section whose
+library-reference page defers to the BSP guide's I2C chapter for "the I2C
+framework", and that chapter names `libi2c-master` as the provided
+single-threaded resource-manager framework library (local install:
+`.../com.qnx.doc.neutrino.custom_bsp/topic/i2c/
+i2c_framework_Resmgr_design.html`) and `<hw/i2c.h>` as its public header
+("defines the hardware and application interfaces"). But no statement
+found identifies these artifacts as part of "the DDK" as a deliverable,
+and no separate DDK package is installed here — so this project does not
+claim to be "built with the DDK".
+
+## QNX evidence (for reviewers)
+
+QNX-specific APIs and where they are used:
+
+- `resmgr_attach` with `_RESMGR_FLAG_BEFORE`: `src/tether-i2c/main.c`
+  (public node shadows the backend; proven in `spikes/s2_rm`).
+- Dispatch + fixed thread pool (`thread_pool_*`): `src/tether-i2c/main.c`
+  (pool 8, low = high = max; `spikes/s5_pool`).
+- `MsgReplyv` + `_RESMGR_NOREPLY` reply path: `reply_i2c` in
+  `src/tether-i2c/main.c` (A1 diagnosis).
+- Process spawn/kill/respawn as root (`posix_spawn`, `slay`, SIGKILL):
+  `src/tether-i2c/sup.c`, `src/tether-i2c/watch.c`,
+  `scripts/faultforge.sh` (`spikes/s4_proclife`).
+- I2C driver library (`hw/i2c.h`, `i2c_master_getfuncs`, `I2C_ADD_FUNC`,
+  `-li2c-master -lsecpol`): `src/backend-i2c/backend-i2c.c`,
+  `src/bench-client/bench-client.c` (`spikes/s1_i2c`).
+- `ClockCycles()` + `SYSPAGE_ENTRY(qtime)->cycles_per_sec` timing:
+  `bench/b1cycles.c`, `bench/clockres.c` (see `bench/B1.md`).
+
+Proof it runs on QNX 8.0: the guest reports `QNX qnxvm 8.0.0
+... x86pc x86_64` (`uname -a`, verified this session), `pidin`-based
+process checks run in T-03/T-04/T-05/T-14/STABILITY, and the stock QNX
+`isend`/`isendrecv` utilities run through the proxy in A1/T-01.
 
 ## Limitations
 
 - No physical I2C bus: the backend simulates registers in memory, and
   hangs are injected with SIGSTOP, not real bus faults.
 - All timings are QEMU/TCG (emulated, noisy), not real-hardware numbers.
-- `CLOCK_MONOTONIC` resolution is 1 ms under this guest; sub-ms digits
-  come from `clock_gettime` deltas, not independent precision.
+- `clock_getres(CLOCK_MONOTONIC)` reports 1 ms, but consecutive
+  `clock_gettime` deltas were all nonzero (436 ns floor), so sub-ms
+  percentiles are meaningful here; see `bench/B1.md`.
+- `TimerTimeout` is not used against the resource-manager backend: Day 1
+  proved the unblock pends on the hung server's ack, so a timeout never
+  fires. The bound is enforced by the watchdog + SIGKILL design instead
+  (kill unblocks stuck forwards with ESRCH; supervisor respawns).
+- No `waitpid` supervision: the backend was measured calling `setsid()`
+  at startup (child shows sid=1, pgrp=own-pid), after which `waitpid`
+  on its pid reports exit while it keeps running. Death is observed
+  through ESRCH / failed opens instead. (Measured behavior only; the
+  framework is closed-source, so no deeper cause is claimed.)
+- Pure-`SEND` length quirk: a 64-byte `DCMD_I2C_SEND` through the
+  direct backend path wrote only the first byte(s), while the same
+  length inside SENDRECV works. Direct-path too, so the proxy is
+  transparent to it; no test needs large SENDs.
+- A call blocked in `open()` when the kill lands reports `EAGAIN`
+  rather than `ETIMEDOUT`, while the incident log still records
+  `ATTEMPT_TIMEOUT` (see Error semantics).
 - Recovery stalls (not client calls) if the backend wedges during the
   respawn path-wait itself: client calls still fail fast within D, but
   HEALTHY waits for the path. No heartbeat side-channel (out of scope).
 - Out of scope: tetherctl, STALE_OK/DEGRADED, hot reconfiguration,
   priority inheritance, SPI/CAN/UART. (Latency plots exist: `bench/`.)
+
+Note: the QNX SDP 8.0 used here runs under the QNX Everywhere
+non-commercial license; this project itself is MIT (`LICENSE.txt`).
