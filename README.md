@@ -91,11 +91,21 @@ gone") and never surfaces to clients.
 
 ## Build, run, test
 
-```bat
-scripts\make-all.bat all      & :: build everything into build\
-scripts\make-all.bat deploy   & :: build + copy binaries/scripts to /tmp on the guest
-scripts\make-all.bat test     & :: deploy + run the full guest suite (tests/run_all.sh)
-```
+Prerequisites: the QNX SDP and VM above, the VM started (run
+`C:\Users\User\qnx-vm\start-qemu.bat`, or reuse it if port 2222 already
+answers), and an SSH key at `C:\Users\User\.ssh\id_ed25519` with guest
+root access. All commands run from the repo root on the Windows host.
+
+1. `scripts\make-all.bat all` — build everything into `build/`
+   (warning-free `qcc` build).
+2. `scripts\make-all.bat deploy` — build, then copy binaries and
+   guest scripts to `/tmp` on the VM (slays old copies first).
+3. `scripts\make-all.bat test` — deploy, then run the full guest
+   suite (`tests/run_all.sh`). Takes about 30 minutes under TCG;
+   ends with `RUN_ALL-PASS` or `RUN_ALL-FAIL`.
+4. `scripts\demo.bat` — after deploy, run the 90-second video demo
+   (`tests/demo.sh` on the guest): direct-client baseline, then the
+   same fault under failfast and replay policies.
 
 Manual run (guest paths after deploy):
 
@@ -147,7 +157,7 @@ the DDK".
 - `CLOCK_MONOTONIC` resolution is 1 ms under this guest; sub-ms digits
   come from `clock_gettime` deltas, not independent precision.
 - Recovery stalls (not client calls) if the backend wedges during the
-  respawn path-wait itself: client calls still fail fast within D+J, but
+  respawn path-wait itself: client calls still fail fast within D, but
   HEALTHY waits for the path. No heartbeat side-channel (out of scope).
-- Out of scope today: tetherctl, plots, STALE_OK/DEGRADED, hot
-  reconfiguration, priority inheritance, SPI/CAN/UART.
+- Out of scope: tetherctl, STALE_OK/DEGRADED, hot reconfiguration,
+  priority inheritance, SPI/CAN/UART. (Latency plots exist: `bench/`.)
