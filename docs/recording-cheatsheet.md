@@ -30,9 +30,13 @@ themselves. Total from a running VM: about 3.5 minutes.
 
 ## 2. What appears on screen, per phase
 
-Full transcript: this run's `demo-timed.log` (timestamps added on the
-host; guest output is otherwise verbatim). PIDs and nanoseconds differ
-every run; banners and structure are fixed.
+No full host transcript was kept for this run (`demo-timed.log`
+was deleted after timing and is not reconstructed). The per-phase
+output below is quoted from that run; every number cross-checks
+against committed evidence: `bench/data/demo-run4-*.log`,
+`bench/data/demo-run4-*.csv`, `bench/data/demo-verify.log`.
+PIDs and nanoseconds differ every run; banners and structure
+are fixed.
 
 ### Banner + phase 1 WITHOUT (0:00-0:28, ~28 s)
 
@@ -47,8 +51,9 @@ direct: SUMMARY n=1000 errors=0 ... max=8221456171   <-- one call ate the whole 
 ```
 
 Narration line: *"one call ate the whole 8 s hold"* — the direct
-client blocked for as long as the backend was stopped (8.09 s), then
-completed with rc=0. Nothing restarted (same PID before/after).
+client blocked for as long as the backend was stopped (8.22 s this
+run; 8.09-8.37 s across 3 runs, 8 s hold each), then completed with
+rc=0. Nothing restarted (same PID before/after).
 
 ### Phase 2 WITH, failfast (0:28-1:17, ~49 s)
 
@@ -109,24 +114,39 @@ ssh -p 2222 -i C:\Users\User\.ssh\id_ed25519 root@127.0.0.1 "uname -a"
 QNX qnxvm 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 ```
 
-Recovery proof (proxy PID stable, backend PID renumbered; from a
-scratch run of the same binaries: start proxy, hold backend, run
-200-call traffic, `pidin` before/after):
+Recovery proof (proxy PID stable, backend PID renumbered) is now
+a reproducible script — same proxy options as demo phase 2, ~24 s
+wall, output fits 120 columns (~16 lines). Run:
+
+```bat
+scripts\recovery-shot.bat
+```
+
+Real output (run 1 of 3, all three identical in structure;
+full transcript: `bench/data/recovery-shot-run1.log`):
 
 ```
+=== recovery shot: one hang, one respawn (failfast, A=100ms D=500ms) ===
 --- BEFORE (proxy + backend PIDs):
-114110489 114032664 tmp/tether-i2c
-114118683 114110489 tmp/backend-i2c
+116903961 116817944 tmp/tether-i2c
+116912155 116903961 tmp/backend-i2c
+backend HELD (SIGSTOP)
 --- AFTER (backend PID changed = respawned):
-114110489 114032664 tmp/tether-i2c
-114180124 114110489 tmp/backend-i2c
-SUMMARY n=200 errors=6 min=475504 p50=3697926 p99=15322027 max=116931960
-seq=0 t=41830161ms type=ATTEMPT_TIMEOUT op=0xc0140507 A=100ms D=500ms recovery=89ms outcome=0
+116903961 116817944 tmp/tether-i2c
+117039132 116903961 tmp/backend-i2c
+SUMMARY n=200 errors=4 min=436570 p50=3939027 p99=14051277 max=121273119
+incident:
+# tether-i2c incidents (CLOCK_MONOTONIC ms)
+seq=0 t=47037088ms type=ATTEMPT_TIMEOUT op=0xc0140507 A=100ms D=500ms recovery=71ms outcome=0
+SEQ   TYPE            OP         A      D      RECOVERY  OUTCOME T(ms)
+0     ATTEMPT_TIMEOUT 0xc0140507 100    500    71        0       47037088
+1 incident(s) from /tmp/recshot.log
+RECOVERY-SHOT-DONE
 ```
 
-(PID columns trimmed for the video; raw `pidin -f aen` lines carry
-wide state columns. Could not verify: nothing here — both shots are
-from real runs above.)
+(`pidin` padding trimmed here for readability; raw lines are
+~111 chars and fit. Runs 2-3: same structure, errors 6/5,
+max 116.5/120.1 ms, recovery 103/85 ms — TCG noise only.)
 
 ## 5. Do NOT do on camera
 
@@ -149,10 +169,21 @@ from real runs above.)
 - Window 120 columns × 30 rows, font Consolas or Cascadia Mono
   16-18 pt, light text on dark background, no transparency.
 - Longest demo line measured: 118 chars (the phase-1 `SUMMARY` +
-  its `<-- one call...` annotation) — fits a 120-column window with
+  its `<-- one call...` annotation, in committed
+  `bench/data/demo-verify.log`) — fits a 120-column window with
   2 chars to spare, no wrapping at the suggested sizes.
-- `pidin -f aen` lines are ~100 chars with padding: fit.
+- `pidin -f aen` lines are ~111 chars with padding: fit.
 - `tetherctl report` table is 76 chars wide: fit.
-- Nothing in the demo output wraps at 120 columns (verified from
-  the timed transcript). If your recorder crops to 16:9 safe area,
-  keep the window left-aligned; all key lines start at column 0.
+- Nothing in the demo or recovery-shot output wraps at 120
+  columns (verified from the committed transcripts). If your
+  recorder crops to 16:9 safe area, keep the window left-aligned;
+  all key lines start at column 0.
+
+## 7. Edit plan (note)
+
+Suggested cuts from the recordings: ~12 s of demo phase 1
+(direct client blocked), ~30 s of phase 2 (failfast recovery +
+incident line), ~22 s of phase 3 (replay, `errors=0`), plus the
+recovery-shot take (~24 s raw) for the PID before/after. Keep
+the `seq=0 ... ATTEMPT_TIMEOUT` line and one `tetherctl report`
+table on screen; they are the on-camera proof.
