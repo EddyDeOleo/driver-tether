@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b00000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="52" text-anchor="middle" font-size="36" font-weight="bold" fill="#111111">Hang recovery: client / proxy / backend (as built)</text>
+
+  <!-- Lane headers -->
+  <rect x="40" y="80" width="460" height="70" fill="#1a3a5c"/>
+  <text x="270" y="108" text-anchor="middle" font-size="24" fill="#ffffff">Client</text>
+  <text x="270" y="134" text-anchor="middle" font-size="20" fill="#dddddd">bench-client, isendrecv: /dev/i2c0</text>
+  <rect x="530" y="80" width="640" height="70" fill="#1a3a5c"/>
+  <text x="850" y="108" text-anchor="middle" font-size="24" fill="#ffffff">tether-i2c (proxy)</text>
+  <text x="850" y="134" text-anchor="middle" font-size="20" fill="#dddddd">pool, watchdog, supervisor, incident log</text>
+  <rect x="1210" y="80" width="520" height="70" fill="#1a3a5c"/>
+  <text x="1470" y="108" text-anchor="middle" font-size="24" fill="#ffffff">backend-i2c (/dev/i2c1)</text>
+  <text x="1470" y="134" text-anchor="middle" font-size="20" fill="#dddddd">libi2c-master, simulated registers</text>
+  <rect x="1750" y="80" width="130" height="70" fill="#7a0000"/>
+  <text x="1815" y="112" text-anchor="middle" font-size="20" fill="#ffffff">fault-</text>
+  <text x="1815" y="134" text-anchor="middle" font-size="20" fill="#ffffff">forge</text>
+
+  <!-- Lane tints + lifelines -->
+  <rect x="40" y="160" width="460" height="600" fill="#f4f7fb" stroke="#bbbbbb" stroke-width="2"/>
+  <rect x="530" y="160" width="640" height="600" fill="#eef3fa" stroke="#bbbbbb" stroke-width="2"/>
+  <rect x="1210" y="160" width="520" height="600" fill="#f2faf4" stroke="#bbbbbb" stroke-width="2"/>
+  <line x1="270" y1="170" x2="270" y2="750" stroke="#888888" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="850" y1="170" x2="850" y2="750" stroke="#888888" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="1470" y1="170" x2="1470" y2="750" stroke="#888888" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="1815" y1="170" x2="1815" y2="420" stroke="#b00000" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- Step 1: devctl -->
+  <circle cx="270" cy="200" r="16" fill="#1a3a5c"/>
+  <text x="270" y="207" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">1</text>
+  <line x1="292" y1="200" x2="838" y2="200" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="560" y="192" text-anchor="middle" font-size="20" fill="#111111">devctl() on /dev/i2c0</text>
+  <!-- pool box -->
+  <rect x="650" y="222" width="400" height="52" fill="#ffffff" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="850" y="255" text-anchor="middle" font-size="21" fill="#111111">pool: validate + forward</text>
+  <!-- Step 2: forward -->
+  <circle cx="850" cy="310" r="16" fill="#1a3a5c"/>
+  <text x="850" y="317" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">2</text>
+  <line x1="872" y1="310" x2="1458" y2="310" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1160" y="302" text-anchor="middle" font-size="20" fill="#111111">open + devctl per call</text>
+  <!-- Step 3: hang -->
+  <rect x="1320" y="336" width="300" height="56" fill="#ffe9e9" stroke="#b00000" stroke-width="3"/>
+  <text x="1470" y="371" text-anchor="middle" font-size="21" fill="#111111">3 HANGS: handler never returns</text>
+  <line x1="1803" y1="364" x2="1632" y2="364" stroke="#b00000" stroke-width="3" marker-end="url(#arrR)"/>
+  <text x="1717" y="356" text-anchor="middle" font-size="20" fill="#b00000">slay -h</text>
+  <!-- Step 4: watchdog -->
+  <rect x="600" y="424" width="500" height="60" fill="#fff4dd" stroke="#8a5a00" stroke-width="3"/>
+  <text x="850" y="460" text-anchor="middle" font-size="21" fill="#111111">4 watchdog: age &gt; A=100 ms, SIGKILL</text>
+  <line x1="1112" y1="454" x2="1458" y2="454" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1285" y="446" text-anchor="middle" font-size="20" fill="#111111">SIGKILL</text>
+  <!-- Step 5: ESRCH -->
+  <circle cx="1470" cy="524" r="16" fill="#1a3a5c"/>
+  <text x="1470" y="531" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">5</text>
+  <line x1="1448" y1="524" x2="862" y2="524" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1160" y="516" text-anchor="middle" font-size="20" fill="#111111">forward released: ESRCH</text>
+  <!-- Step 6: supervisor -->
+  <rect x="580" y="552" width="540" height="60" fill="#e9f7ec" stroke="#1a5c2a" stroke-width="3"/>
+  <text x="850" y="588" text-anchor="middle" font-size="21" fill="#111111">6 supervisor: respawn + wait path + replay --init</text>
+  <line x1="1132" y1="582" x2="1458" y2="582" stroke="#111111" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1295" y="574" text-anchor="middle" font-size="20" fill="#111111">posix_spawn</text>
+  <!-- Step 7: healthy -->
+  <rect x="1340" y="628" width="260" height="52" fill="#e9f7ec" stroke="#1a5c2a" stroke-width="3"/>
+  <text x="1470" y="661" text-anchor="middle" font-size="21" fill="#111111">7 HEALTHY, new PID</text>
+  <text x="1470" y="706" text-anchor="middle" font-size="20" fill="#333333">recovery 40-94 ms (log)</text>
+  <!-- Step 8: incident + tetherctl -->
+  <rect x="660" y="700" width="380" height="48" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+  <text x="850" y="731" text-anchor="middle" font-size="21" fill="#111111">8 incident ring -&gt; --log file</text>
+  <rect x="60" y="700" width="420" height="48" fill="#ffffff" stroke="#555555" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="270" y="731" text-anchor="middle" font-size="21" fill="#111111">tetherctl: offline read only</text>
+  <line x1="648" y1="724" x2="492" y2="724" stroke="#555555" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arr)"/>
+
+  <!-- Outcomes -->
+  <rect x="40" y="790" width="920" height="150" fill="#eef3fa" stroke="#1a3a5c" stroke-width="3"/>
+  <text x="500" y="824" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">FAILFAST: bounded error</text>
+  <text x="500" y="856" text-anchor="middle" font-size="21" fill="#111111">3-4 calls fail with EAGAIN during recovery</text>
+  <text x="500" y="886" text-anchor="middle" font-size="21" fill="#111111">worst call 105.9-108.9 ms (3 demo runs)</text>
+  <text x="500" y="916" text-anchor="middle" font-size="21" fill="#111111">whole call bounded by D = 500 ms</text>
+  <rect x="980" y="790" width="900" height="150" fill="#e9f7ec" stroke="#1a5c2a" stroke-width="3"/>
+  <text x="1430" y="824" text-anchor="middle" font-size="24" font-weight="bold" fill="#111111">REPLAY: read retried within D</text>
+  <text x="1430" y="856" text-anchor="middle" font-size="21" fill="#111111">0 client-visible errors (idempotent reads)</text>
+  <text x="1430" y="886" text-anchor="middle" font-size="21" fill="#111111">worst call 144.4-155.0 ms (3 demo runs)</text>
+  <text x="1430" y="916" text-anchor="middle" font-size="21" fill="#111111">SEND writes are never replayed</text>
+
+  <text x="960" y="992" text-anchor="middle" font-size="20" fill="#333333">Sources: src/tether-i2c (main/fwd/sup/watch), docs/day3-status.md demo table, bench/data CSVs. Recovery 40-94 ms: tests 40-64, demos 40-50, T8 73, timeline run 94.</text>
+  <text x="960" y="1024" text-anchor="middle" font-size="20" fill="#333333">QNX 8.0 x86_64 - QEMU 11.1.0 TCG, not real hardware. D = total per-call budget 500 ms; A = per-attempt 100 ms.</text>
+</svg>

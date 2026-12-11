@@ -57,7 +57,7 @@ sequenceDiagram
     B-->>P: stuck forward unblocks with ESRCH
     S->>B: respawn (posix_spawn)
     S->>S: wait private path + --init replay
-    S->>P: HEALTHY, incident logged (recovery ~40-50 ms)
+    S->>P: HEALTHY, incident logged (recovery 40-94 ms)
     alt failfast
         P-->>C: EAGAIN / ETIMEDOUT, bounded (~106 ms)
     else replay, SENDRECV only
@@ -70,8 +70,9 @@ sequenceDiagram
 Sources: `src/tether-i2c/{main.c:io_devctl,fwd.c,watch.c:watch_thread,
 sup.c:do_recovery}`. Numbers (QEMU/TCG, not real hardware): A = 100 ms
 (config); T-03 worst 105.5 ms; T-05 worst 146.9 ms, 0 errors;
-recovery 41-47 ms in T-03/T-04/T-05/T-14 logs (`m5-test.log`; one T-14
-run logged 64 ms).
+recovery 40-94 ms across logs: tests 40-64 (`m5-test.log`), demos
+40-50 (`docs/day3-status.md`), T8 73 ms, timeline run 94 ms
+(`bench/data/timeline-ff.log`).
 
 ### c. Supervisor state machine
 
