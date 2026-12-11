@@ -189,7 +189,7 @@ root access. All commands run from the repo root on the Windows host.
 3. `scripts\make-all.bat test` — deploy, then run the full guest
    suite (`tests/run_all.sh`). Takes about 30 minutes under TCG;
    ends with `RUN_ALL-PASS` or `RUN_ALL-FAIL`.
-4. `scripts\demo.bat` — after deploy, run the 90-second video demo
+4. `scripts\demo.bat` — after deploy, run the ~2-minute video demo
    (`tests/demo.sh` on the guest): direct-client baseline, then the
    same fault under failfast and replay policies.
 
