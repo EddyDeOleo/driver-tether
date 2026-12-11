@@ -46,7 +46,7 @@ if not defined QNXVM_SSH_PORT set "QNXVM_SSH_PORT=2222"
 if not defined QNXVM_SSH_USER set "QNXVM_SSH_USER=root"
 if not defined QNXVM_SSH_KEY set "QNXVM_SSH_KEY=C:\Users\User\.ssh\id_ed25519"
 REM scp onto a running guest binary fails: clean first (Day 1 lesson).
-ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "sh /tmp/cleanup.sh 2>/dev/null; rm -f /tmp/tether-i2c /tmp/stub-i2c /tmp/a1_client /tmp/backend-i2c /tmp/bench-client"
+ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "sh /tmp/cleanup.sh 2>/dev/null; rm -f /tmp/tether-i2c /tmp/stub-i2c /tmp/a1_client /tmp/backend-i2c /tmp/bench-client /tmp/t11_client /tmp/tetherctl /tmp/isend /tmp/isendrecv"
 if not defined ISEND_DIR set "ISEND_DIR=C:\Users\User\qnx800\target\qnx\x86_64\bin"
 call scripts\deploy.bat "%BUILD_DIR%\tether-i2c" /tmp
 if errorlevel 1 exit /b 1
@@ -94,6 +94,9 @@ call scripts\deploy.bat tests\test-t14.sh /tmp
 if errorlevel 1 exit /b 1
 call scripts\deploy.bat tests\test-stability.sh /tmp
 if errorlevel 1 exit /b 1
+REM scp creates mode 644: leave the guest runnable (else Permission denied).
+ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "chmod +x /tmp/tether-i2c /tmp/backend-i2c /tmp/a1_client /tmp/bench-client /tmp/t11_client /tmp/tetherctl /tmp/isend /tmp/isendrecv"
+if errorlevel 1 exit /b 1
 echo [deploy] OK
 exit /b 0
 :test
@@ -103,7 +106,7 @@ if not defined QNXVM_SSH_HOST set "QNXVM_SSH_HOST=127.0.0.1"
 if not defined QNXVM_SSH_PORT set "QNXVM_SSH_PORT=2222"
 if not defined QNXVM_SSH_USER set "QNXVM_SSH_USER=root"
 if not defined QNXVM_SSH_KEY set "QNXVM_SSH_KEY=C:\Users\User\.ssh\id_ed25519"
-ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "chmod +x /tmp/tether-i2c /tmp/backend-i2c /tmp/a1_client /tmp/bench-client /tmp/t11_client /tmp/tetherctl /tmp/isend /tmp/isendrecv; sh /tmp/run_all.sh"
+ssh -p %QNXVM_SSH_PORT% -i "%QNXVM_SSH_KEY%" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL %QNXVM_SSH_USER%@%QNXVM_SSH_HOST% "sh /tmp/run_all.sh"
 exit /b %ERRORLEVEL%
 :clean
 if not defined BUILD_DIR set "BUILD_DIR=build"
