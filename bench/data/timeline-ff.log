@@ -1,0 +1,2 @@
+# tether-i2c incidents (CLOCK_MONOTONIC ms)
+seq=0 t=24082236ms type=ATTEMPT_TIMEOUT op=0xc0140507 A=100ms D=500ms recovery=94ms outcome=0
