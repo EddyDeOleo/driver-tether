@@ -26,7 +26,7 @@ echo "T-04 backend pid=$PIDB, starting traffic"
 BENCH=$!
 sleep 3
 echo "T-04 killing backend pid=$PIDB"
-slay -9 "$PIDB"
+sh /tmp/faultforge.sh kill
 sleep 4
 set -- $(sh /tmp/pidof.sh backend-i2c)
 PIDB2=$1

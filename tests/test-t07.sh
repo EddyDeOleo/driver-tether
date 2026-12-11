@@ -22,7 +22,7 @@ OUT0=$(/tmp/isendrecv -a 0x50 -n /dev/i2c0 -l 4 0xFE)
 set -- $OUT0
 C0=${5%h}
 echo "T-07 counter before=$C0"
-slay -h "$P1"
+sh /tmp/faultforge.sh hang
 /tmp/bench-client /dev/i2c0 -n 1 -m write -W 0x57 -o /tmp/t07.csv \
     >/tmp/t07-bench.log 2>&1
 cat /tmp/t07-bench.log
