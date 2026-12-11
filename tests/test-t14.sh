@@ -17,13 +17,15 @@ sleep 3
 set -- $(sh /tmp/pidof.sh backend-i2c)
 P1=$1
 if [ -z "$P1" ]; then echo "T-14 no backend pid"; exit 1; fi
+PIDS=""
 for i in 0 1 2 3 4 5 6 7; do
     /tmp/bench-client /dev/i2c0 -n 200 -r 100 -o /tmp/t14-$i.csv \
         >/tmp/t14-$i.log 2>&1 &
+    PIDS="$PIDS $!"
 done
 sleep 1
 sh /tmp/faultforge.sh hang
-wait
+for p in $PIDS; do wait $p; done
 for i in 0 1 2 3 4 5 6 7; do
     set -- $(grep '^SUMMARY' /tmp/t14-$i.log)
     ERR=${3#errors=}
