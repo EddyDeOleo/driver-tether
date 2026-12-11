@@ -1,0 +1,7 @@
+# Keep Unix line endings on files that run on the QNX guest; a CRLF
+# checkout would break them after scp.
+*.sh text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+Makefile text eol=lf
+*.bat text eol=crlf
