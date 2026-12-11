@@ -28,11 +28,11 @@ ZOOM_PAD_S = 0.3  # seconds around the slow-call span in the zoom panel
 
 # Raw errno -> short label, from the README "Error semantics" table.
 ERRNO_LABEL = {
-    11: "EAGAIN: rejected during recovery",
-    260: "ETIMEDOUT: attempt/budget exceeded",
-    5: "EIO: backend failed",
-    22: "EINVAL: invalid input",
-    25: "ENOTTY: unknown devctl",
+    11: "rejected during recovery (EAGAIN)",
+    260: "attempt timed out (ETIMEDOUT)",
+    5: "backend gone (EIO)",
+    22: "invalid input (EINVAL)",
+    25: "unknown devctl (ENOTTY)",
 }
 
 TITLE_PT = 16
