@@ -229,8 +229,9 @@ process checks run in T-03/T-04/T-05/T-14/STABILITY, and the stock QNX
 - Recovery stalls (not client calls) if the backend wedges during the
   respawn path-wait itself: client calls still fail fast within D, but
   HEALTHY waits for the path. No heartbeat side-channel (out of scope).
-- Out of scope: tetherctl, STALE_OK/DEGRADED, hot reconfiguration,
-  priority inheritance, SPI/CAN/UART. (Latency plots exist: `bench/`.)
+- Out of scope: STALE_OK/DEGRADED, hot reconfiguration, priority
+  inheritance, SPI/CAN/UART. (Latency plots exist: `bench/`. Minimal
+  `tetherctl report <logfile>` pretty-prints the incident log.)
 
 Note: the QNX SDP 8.0 used here runs under the QNX Everywhere
 non-commercial license; this project itself is MIT (`LICENSE.txt`).
