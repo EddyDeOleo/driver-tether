@@ -36,6 +36,14 @@ are the native primitives, so the design is small.
 Sequence diagram of one hang recovery and the supervisor state machine:
 `docs/architecture.md` (Mermaid, with per-element source notes).
 
+![Hang recovery sequence: client devctl blocks, watchdog kills at A, ESRCH unblocks, supervisor respawns and replays --init, then the failfast or replay outcome.](docs/img/sequence-hang-recovery.svg)
+
+*Hang recovery as built: forward blocks on the hung backend, watchdog
+kills at A, ESRCH unblocks the forward, respawn + private-path wait +
+`--init` replay restore HEALTHY, then the failfast (bounded error) or
+replay (retry within D) outcome. Timestamps A=100 ms, D=500 ms;
+recovery 40-94 ms across logs.*
+
 - **Proxy** (`src/tether-i2c/`): fixed-size thread pool, per-attempt
   watchdog (deadline **A**, default 100 ms) over an in-flight table, and a
   supervisor thread (spawn, respawn, bounded path wait, `--init` replay).
@@ -88,6 +96,50 @@ tolerance for TCG scheduling variance; J is not part of the guarantee.
 Across the three Day-3 demo runs the same faults measured failfast
 worst 105.9-108.9 ms and replay worst 144.4-155.0 ms
 (`docs/day3-status.md`; TCG noise, identical structure).
+
+## Results in pictures
+
+![Comparison card: without DriverTether the direct client stayed blocked 8.09 s; with failfast worst 105.9-108.9 ms; with replay worst 144.4-155.0 ms and 0 errors.](docs/img/comparison-card.svg)
+
+*Same fault, three stories: a direct client stayed blocked for the full
+8 s hold (8.09 s call); failfast bounded every call (worst 105.9-108.9
+ms, 3-4 EAGAIN errors); replay showed 0 errors (worst 144.4-155.0 ms).
+Ranges across the three Day-3 demo runs.*
+
+![Failfast hang run: full latency trace plus fault zoom, 3 EAGAIN errors, worst 108.9 ms.](bench/plots/latency-failfast.png)
+
+*Failfast hang run (this run: worst 108.9 ms, 3 errors; range across
+runs 105.9-108.9 ms). Zoom: fault window ±300 ms, worst call annotated.*
+
+![Replay hang run: full latency trace plus fault zoom, 0 errors, worst 144.4 ms.](bench/plots/latency-replay.png)
+
+*Replay hang run (this run: worst 144.4 ms, 0 errors; range across runs
+144.4-155.0 ms). Same style as above; no fault-injection timestamp is
+stored, so the window is defined as "first call > 20 ms".*
+
+![Side-by-side failfast vs replay latency comparison.](bench/plots/compare-failfast-replay.png)
+
+*Failfast vs replay side by side (same two runs as above).*
+
+![Single-fault timeline from the incident log timestamp plus per-call CSV.](bench/plots/timeline-single-fault.png)
+
+*Single-fault timeline: watchdog kill at incident t=24082236 ms,
+HEALTHY 94 ms later (that recovery time is this run;
+`bench/data/timeline-ff.log` — other logs show ~40-50 ms typically,
+64/73 ms seen under load). Only logged timestamps are drawn.*
+
+## What we measured and what we do NOT claim
+
+| Topic | Measured | NOT claimed |
+|-------|----------|-------------|
+| `setsid()` in the I2C framework | child shows sid=1, pgrp=self; `waitpid` then reports exit while it runs | WHY it calls `setsid()` (closed source; cause not proven) |
+| `TimerTimeout` vs RM backends | never fires on a hung RM (S3 `exp-send`/`exp-unblock1.log`); 60/60 on a raw channel (`exp-raw.log`) | that any timeout value would fix it; the product uses watchdog + SIGKILL instead |
+| ESRCH death detection | dead backend unblocks stuck `devctl` with ESRCH; T-04 worst 9.5 ms | a heartbeat: a wedged-but-alive server is caught only by the watchdog (A) |
+| `MsgReplyv` + `_RESMGR_NOREPLY` reply path | required shape; A1 byte-identical incl. `isend`/`isendrecv` | that it is the only possible shape; it is what this stack expects |
+| Proxy overhead ~1.75 ms mean | 3×2000 interleaved: direct ~404 µs vs proxy ~2152 µs (`bench/B1.md`) | hardware numbers; an optimized path (per-call open dominates, not profiled finer) |
+| No physical I2C bus | registers simulated in memory; hangs injected via SIGSTOP | real bus-fault behavior |
+| QEMU/TCG timings | every number labeled; run-to-run variance documented | any claim about real-hardware timing |
+| No separate DDK installed | `hw/i2c.h` + `libi2c-master.a` ship in SDP 8.0; no DDK tree here | "built with the DDK"; not a DDK-sample derivative |
 
 ## Error semantics
 
@@ -266,6 +318,11 @@ Replacing the simulated registers with a real I2C driver on hardware
 (for example a Raspberry Pi 5) is future work.
 
 ## Limitations
+
+- T-06 is timing-sensitive under TCG noise: it failed once on a noisy
+  host run with the correct rc=11 but 118 ms vs the < 50 ms gate,
+  passed on standalone re-run at 0.47 ms and in the confirmation full
+  run (`docs/day4-status.md`). We report it instead of hiding it.
 
 - No physical I2C bus: the backend simulates registers in memory, and
   hangs are injected with SIGSTOP, not real bus faults.
