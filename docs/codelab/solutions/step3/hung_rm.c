@@ -1,0 +1,89 @@
+/* Codelab steps 3-5: hung resource manager.
+ *
+ * Usage: hung_rm [path=/dev/codelab/hung]
+ * RM_DCMD_HANG blocks forever (a wedged driver); RM_DCMD_PING answers
+ * EOK instantly (liveness check). Same skeleton as mini_rm.c.
+ */
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#include <sys/iofunc.h>
+#include <sys/dispatch.h>
+
+#include "rm_proto.h"
+
+static int io_open(resmgr_context_t *ctp, io_open_t *msg,
+                   RESMGR_HANDLE_T *handle, void *extra)
+{
+    iofunc_ocb_t *ocb;
+    ocb = iofunc_ocb_calloc(ctp, (iofunc_attr_t *)handle);
+    if (ocb == NULL) {
+        return ENOMEM;
+    }
+    return iofunc_open_default(ctp, msg, (iofunc_attr_t *)handle, extra);
+}
+
+static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg,
+                     RESMGR_OCB_T *ocb)
+{
+    (void)ctp;
+    (void)ocb;
+    if (msg->i.dcmd == RM_DCMD_HANG) {
+        fprintf(stderr, "hung_rm: HANG entered, never returning\n");
+        for (;;) {
+            sleep(60);
+        }
+    }
+    if (msg->i.dcmd == RM_DCMD_PING) {
+        return EOK;
+    }
+    return iofunc_devctl_default(ctp, msg, ocb);
+}
+
+int main(int argc, char *argv[])
+{
+    const char *path = "/dev/codelab/hung";
+    dispatch_t *dpp;
+    resmgr_attr_t rattr;
+    resmgr_connect_funcs_t connect_funcs;
+    resmgr_io_funcs_t io_funcs;
+    iofunc_attr_t attr;
+    resmgr_context_t *ctp;
+    int id;
+
+    if (argc > 1) {
+        path = argv[1];
+    }
+    dpp = dispatch_create();
+    if (dpp == NULL) {
+        fprintf(stderr, "hung_rm: dispatch_create failed: %s\n",
+                strerror(errno));
+        return 1;
+    }
+    memset(&rattr, 0, sizeof(rattr));
+    rattr.nparts_max = 8;
+    rattr.msg_max_size = 2048;
+    iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &connect_funcs,
+                     _RESMGR_IO_NFUNCS, &io_funcs);
+    connect_funcs.open = io_open;
+    io_funcs.devctl = io_devctl;
+    iofunc_attr_init(&attr, S_IFCHR | 0666, NULL, NULL);
+    id = resmgr_attach(dpp, &rattr, path, _FTYPE_ANY, 0, &connect_funcs,
+                       &io_funcs, &attr);
+    if (id == -1) {
+        fprintf(stderr, "hung_rm: resmgr_attach(%s) failed: %s\n", path,
+                strerror(errno));
+        return 1;
+    }
+    printf("READY pid=%d path=%s id=%d\n", (int)getpid(), path, id);
+    fflush(stdout);
+    ctp = resmgr_context_alloc(dpp);
+    while ((ctp = resmgr_block(ctp)) != NULL) {
+        resmgr_handler(ctp);
+    }
+    fprintf(stderr, "hung_rm: resmgr_block failed: %s\n", strerror(errno));
+    return 1;
+}
