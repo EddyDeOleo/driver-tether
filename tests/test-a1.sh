@@ -19,11 +19,9 @@ sleep 2
 /tmp/isend -a 0x50 -n /dev/i2c1 0x01 0x02 >> $TDIR/direct-util.out 2>&1
 slay -9 backend-i2c 2>/dev/null
 sleep 1
-echo "--- phase 2: through proxy (fresh backend)"
-/tmp/backend-i2c --u 1 </dev/null >/tmp/a1-be.log 2>&1 &
-sleep 2
-/tmp/tether-i2c --public /dev/i2c0 --backend-u 1 </dev/null >/tmp/a1-px.log 2>&1 &
-sleep 2
+echo "--- phase 2: through proxy (proxy spawns a fresh backend)"
+/tmp/tether-i2c --public /dev/i2c0 --backend-u 1 --backend-path /tmp/backend-i2c </dev/null >/tmp/a1-px.log 2>&1 &
+sleep 3
 cat /tmp/a1-px.log
 /tmp/a1_client /dev/i2c0 7 > $TDIR/proxy.out 2>&1
 /tmp/isendrecv -a 0x50 -n /dev/i2c0 -l 4 0xDE 0xAD > $TDIR/proxy-util.out 2>&1
