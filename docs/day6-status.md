@@ -1,5 +1,13 @@
 # Day-6 status: reconcile ranges, recovery shot (QEMU/TCG, not real hardware)
 
+> Day-7 revision note: the ranges below are the Day-6 values. Day 7
+> committed six more transcripts (notably the timeline replay phase:
+> 238.0 ms worst, 126 ms recovery) and recomputed: failfast worst
+> 105.9-135.5 ms over 10 runs, replay worst 144.4-238.0 ms over 6
+> demo runs, 3-7 errors over 10 runs, recovery 40-126 ms over 16
+> incidents, blocked 8.09-8.37 s over 7 runs. See
+> `docs/day7-status.md`.
+
 Docs + one new script; `src/`, existing tests untouched. No runs were
 repeated to improve numbers; every figure below comes from a committed
 log/CSV or a run performed and committed today.

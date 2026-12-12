@@ -181,6 +181,26 @@ gone") and never surfaces to clients.
 - No `make` on the Windows host: `scripts/make-all.bat` is the build
   driver (`all|deploy|test|clean`); the root `Makefile` delegates to it.
 
+### Adapting paths
+
+The paths above are the author's machine. Every script takes its
+paths from environment variables (defaults = the values shown):
+
+- `scripts/build.bat`: `QNX_SDP_ENV` (activation script),
+  `QCC_TARGET` (`gcc_ntox86_64`), `QCC_FLAGS`
+  (`-Wall -Wextra -std=gnu11`).
+- `scripts/deploy.bat`: `QNXVM_SSH_HOST` (127.0.0.1),
+  `QNXVM_SSH_PORT` (2222), `QNXVM_SSH_USER` (root),
+  `QNXVM_SSH_KEY` (key path), `QNXVM_REMOTE_DIR` (/tmp),
+  `QNXVM_SSH_OPTS` (StrictHostKeyChecking=no + NUL known-hosts).
+- `scripts/make-all.bat`: `BUILD_DIR` (`build`), `ISEND_DIR`
+  (SDK `target\qnx\x86_64\bin`), plus the `QNXVM_SSH_*` set above.
+- `scripts/demo.bat`, `scripts/recovery-shot.bat`: `DT_SSH_KEY`
+  (key path).
+- `docs/codelab/codelab.bat`: `QNXSDP` (SDP root), `CL_SSH_HOST`,
+  `CL_SSH_PORT`, `CL_SSH_USER`, `CL_SSH_KEY` (same defaults as the
+  `QNXVM_SSH_*` set).
+
 ## Build, run, test
 
 Prerequisites: the QNX SDP and VM above, the VM started (run
@@ -355,6 +375,13 @@ Replacing the simulated registers with a real I2C driver on hardware
 - Recovery stalls (not client calls) if the backend wedges during the
   respawn path-wait itself: client calls still fail fast within D, but
   HEALTHY waits for the path. No heartbeat side-channel (out of scope).
+- Treating `DCMD_I2C_SENDRECV` as an idempotent read is a POLICY
+  ASSUMPTION: devices whose reads change state (clear-on-read
+  registers, FIFO pops) must not be replayed. A per-address
+  allowlist is future work (not implemented).
+- The proxy itself is a single point of failure: nothing supervises
+  `tether-i2c` in this MVP. If the proxy dies, clients see the raw
+  errors until it is restarted by hand.
 - Out of scope: STALE_OK/DEGRADED, hot reconfiguration, priority
   inheritance, SPI/CAN/UART. (Latency plots exist: `bench/`. Minimal
   `tetherctl report <logfile>` pretty-prints the incident log.)

@@ -20,7 +20,9 @@ exception: none — no code changed at all today).
 > `bench/data/demo-verify.log`) and recomputed every range; current
 > figures are failfast worst 105.9-135.5 ms (6 runs), replay worst
 > 144.4-231.9 ms (5 runs), 3-7 failfast errors/run, recovery 40-126
-> ms, blocked 8.09-8.37 s. See `docs/day6-status.md`.
+> ms, blocked 8.09-8.37 s. See `docs/day6-status.md`. (Day-7 update:
+> replay max is 238.0 ms over 6 demo runs, ff/errors span 10 runs,
+> blocked spans 7 runs. See `docs/day7-status.md`.)
 
 - Failfast worst 105.9-108.9 ms, replay worst 144.4-155.0 ms:
   `docs/day3-status.md` demo table (runs 1-3), CSVs
