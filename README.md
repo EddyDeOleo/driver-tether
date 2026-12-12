@@ -302,7 +302,7 @@ Proof it runs on QNX 8.0: the guest reports `QNX qnxvm 8.0.0
 process checks run in T-03/T-04/T-05/T-14/STABILITY, and the stock QNX
 `isend`/`isendrecv` utilities run through the proxy in A1/T-01.
 
-The attach call (`src/tether-i2c/main.c:345-346`):
+The attach call ([`src/tether-i2c/main.c:346-347`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L346-L347)):
 
 ```c
 id = resmgr_attach(dpp, &rattr, g_cfg.public_path, _FTYPE_ANY,

@@ -94,10 +94,15 @@ stateDiagram-v2
     STOPPING --> [*]
 ```
 
-Sources: states `src/tether-i2c/tether.h:74-77`; STARTING set
-`sup.c:113`, recovered `sup.c:304`, failures retried `sup.c:313-327`,
-noticed `sup.c:177-178`, watchdog `watch.c:104-119`, shutdown
-`main.c:385-388` -> `sup.c:379`. No other states exist.
+Sources: states [`src/tether-i2c/tether.h:74-77`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L74-L77);
+STARTING set [`sup.c:113`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L113),
+recovered [`sup.c:304`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L304),
+failures retried [`sup.c:313-327`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L313-L327),
+noticed [`sup.c:177-178`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L177-L178),
+watchdog [`watch.c:104-119`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/watch.c#L104-L119),
+shutdown [`main.c:385-388`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L385-L388)
+-> [`sup.c:379`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L379).
+No other states exist.
 
 ## Components
 

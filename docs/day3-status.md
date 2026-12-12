@@ -116,7 +116,7 @@ incident log: T8-PASS (table row `0 ATTEMPT_TIMEOUT 0xc0140507 ...
 
 ## Open issues / nits
 
-- Stale code comment `tether.h:67` ("replay arrives in M4"; replay is
+- Stale code comment [`tether.h:67`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L67) ("replay arrives in M4"; replay is
   implemented). Core frozen, so left untouched; one-word fix welcome.
 - `slay -h <pid> && echo held` prints nothing on success (observed in
   T3: hold worked, echo missing); scripts use `; echo` instead.

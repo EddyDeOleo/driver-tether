@@ -9,7 +9,7 @@ Docs + host scripts only, except the Task-3 comment-only `tether.h` fix
 |------|--------|----------|
 | T1 arch diagrams | DONE `51ade15` | `docs/architecture.md` (3 Mermaid + source notes), `docs/img/architecture.svg`, README embed |
 | T2 timeline figure | DONE `d9bf629`+`8678f01` | `bench/plot_timeline.py`, `bench/data/timeline-{ff.log,failfast.csv}`, `bench/plots/timeline-single-fault.png` |
-| T3 README upgrades | DONE `4ca8419` | README (finding, matrix, excerpt, validation, next steps, ranges) + `tether.h:67` fix; suite re-run 2 RUN_ALL-PASS |
+| T3 README upgrades | DONE `4ca8419` | README (finding, matrix, excerpt, validation, next steps, ranges) + [`tether.h:67`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L67) fix; suite re-run 2 RUN_ALL-PASS |
 | T4 final checks | DONE (see notes) | link check LINKS-OK; LICENSE MIT 1080 B; fresh clone build `[all] OK` |
 
 ## T1 notes
@@ -17,9 +17,11 @@ Docs + host scripts only, except the Task-3 comment-only `tether.h` fix
 - All three Mermaid blocks rendered with `@mermaid-js/mermaid-cli`
   (valid syntax); hand SVG rasterized with resvg at 1920x1080 and
   visually inspected (two label-collision fixes applied).
-- Every box/arrow/number traced: states `tether.h:74-77`, transitions
-  `sup.c:113/177-178/304/313-327/379`, `watch.c:104-119`,
-  `main.c:385-388`; numbers from `m5-test.log` (T-03 105.5 ms, T-05
+- Every box/arrow/number traced: states [`tether.h:74-77`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L74-L77),
+  transitions [`sup.c:113`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L113)/[`177-178`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L177-L178)/[`304`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L304)/[`313-327`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L313-L327)/[`379`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/sup.c#L379),
+  [`watch.c:104-119`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/watch.c#L104-L119),
+  [`main.c:385-388`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L385-L388);
+  numbers from `m5-test.log` (T-03 105.5 ms, T-05
   146.9 ms, recovery 41-47 ms, one T-14 run 64 ms).
 - Cross-check vs old diagram: no `gitdiagram` reference exists
   anywhere in the repo (searched) — nothing to move or remove. The
@@ -48,13 +50,13 @@ Docs + host scripts only, except the Task-3 comment-only `tether.h` fix
 
 - README: "Design finding" (S3 cites from the V-2 row of
   `docs/day1-findings.md`), "Test matrix" (12 rows, results from
-  day2/day3 status), QNX evidence excerpt (`main.c:345-346` verbatim
+  day2/day3 status), QNX evidence excerpt ([`main.c:346-347`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L346-L347) verbatim
   + demo pid lines, labeled `pidof.sh`-over-`pidin`, reproducible via
   `scripts\demo.bat`), "Validation before building" (S1-S5),
   "Next steps" (one line, Pi 5, no dates), demo-run ranges
   (failfast 105.9-108.9 ms, replay 144.4-155.0 ms, via
   `docs/day3-status.md`).
-- `tether.h:67` stale "(replay arrives in M4)" fixed (comment only;
+- [`tether.h:67`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L67) stale "(replay arrives in M4)" fixed (comment only;
   `git diff` shows exactly one comment line, no behavior change).
 - Suite re-run 1 after the fix: 11/12 PASS, T-06-FAIL by test race —
   probe got the right error (rc=11) but took 118.3 ms (≈A) instead of
@@ -79,8 +81,9 @@ Docs + host scripts only, except the Task-3 comment-only `tether.h` fix
 ## Reported, not changed (needs a decision)
 
 - Same stale "(replay arrives/in M4)" phrasing also sits in
-  `src/tether-i2c/main.c:8` (header comment) and `main.c:47`
-  (`--help` text). Task 3.7 scoped the fix to `tether.h:67`; the
+  [`src/tether-i2c/main.c:8`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L8)
+  (header comment) and [`main.c:47`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L47)
+  (`--help` text). Task 3.7 scoped the fix to [`tether.h:67`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L67); the
   other two are untouched — including `--help` user-visible text.
   One-line fixes each, if wanted.
 - `tests/test-t06.sh` has a hold-loop-vs-respawn race: if the first

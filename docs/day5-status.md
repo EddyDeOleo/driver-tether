@@ -11,7 +11,7 @@ exception: none — no code changed at all today).
 | T2 comparison card | DONE `34cced3` | `docs/img/comparison-card.svg` + `.png` (inspected) |
 | T3 plots | DONE `ff59191` | pre-existing two-panel + compare verified; label wording + timeline note; 4 PNGs regen + inspected |
 | T4 README integration | DONE `c634182` | README sections + captions; Devpost PNG set in `docs/img/` (10 files); paths verified |
-| T5 stale comments | REPORTED ONLY | `main.c:8` + `main.c:47` still stale; no fix, no suite (awaiting user) |
+| T5 stale comments | REPORTED ONLY | [`main.c:8`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L8) + [`main.c:47`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/main.c#L47) still stale; no fix, no suite (awaiting user) |
 
 ## Sources for every number shown
 
@@ -33,7 +33,7 @@ exception: none — no code changed at all today).
 - Baseline 8 s hold / 8.09 s call / same PID: `bench/baseline.md` +
   `bench/data/baseline-blocked.csv` (row `166,...,8091947870,0`).
 - Proxy overhead ~1.75 ms mean (404 vs 2152 us): `bench/B1.md`.
-- A=100 ms, D=500 ms: product defaults (`tether.h:65-66`, `--help`).
+- A=100 ms, D=500 ms: product defaults ([`tether.h:65-66`](https://github.com/EddyDeOleo/driver-tether/blob/07e4e674367027c66eb44f1f8b755c8fe89d1324/src/tether-i2c/tether.h#L65-L66), `--help`).
 - Plot worsts (108.9 / 144.4 ms): the plotted CSVs themselves
   (demo run 3); captions state the cross-run ranges.
 
