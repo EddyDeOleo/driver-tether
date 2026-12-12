@@ -25,9 +25,9 @@ BASELINE rows over 1s (the blocked call):
 - One call blocked **8.09 s** (the full hold), then completed with
   rc=0 after release; errors=0 because blocking is not failure here.
 - Backend PID identical before/after: no supervisor, no respawn,
-  no incident record. Under DriverTether the same fault costs at most
-  ~0.15 s (T-05 worst 146.9 ms) plus a logged incident and a fresh
-  backend.
+  no incident record. Under DriverTether the same fault cost ~0.15 s
+  in T-05 (146.9 ms, M5 run); worst across all committed runs is
+  238.0 ms (timeline replay), still within D = 500 ms.
 
 ## Limits (honest)
 
