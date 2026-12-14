@@ -1,3 +1,5 @@
+![DriverTether: bounded recovery for hung QNX I2C drivers](docs/img/banner.jpeg)
+
 # DriverTether
 
 A supervisor for QNX I2C drivers. A proxy resource manager owns the public
